@@ -1,0 +1,10 @@
+/build/
+/dist/
+*.obj
+*.exp
+*.pdb
+*.ilk
+*.user
+.vs/
+**/__pycache__/
+*.pyc

@@ -1,0 +1,131 @@
+# 直播姬插件合集（livehime-plugins）
+
+面向 **bilibili 直播姬（64 位）** 的第三方开源插件合集。每个插件在
+`plugins/<name>/` 下独立维护，拥有自己的源码、文档和发行包。
+
+> 非官方项目：与 bilibili、OBS Project、Off World Live 及 Spout2 作者均无隶属关系。
+
+## 插件列表
+
+| 插件 | 类型 | 当前版本 | 说明 |
+|---|---|---|---|
+| [`dsh-spout2`](plugins/spout2/README.md) | OBS 视频源 `spout_capture`（中文显示名「Spout2 捕获」） | v1.0.0 | 无 Qt 的 Spout2 画面接收插件，为直播姬自定义前端环境适配 |
+
+### dsh-spout2 截图
+
+下图是 `dsh-spout2` 在直播姬插件管理器属性面板中的样子（管理器是独立仓库
+[`livehime-plugin-manager`](https://github.com/gu-lang233/livehime-plugin-manager)）：
+
+![dsh-spout2 属性面板](plugins/spout2/docs/images/manager-properties.png)
+
+## 下载与安装
+
+- 发行版页面：[spout2-v1.0.0](https://github.com/gu-lang233/livehime-plugins/releases/tag/spout2-v1.0.0)
+- 发行包：[`dsh-spout2-v1.0.0.zip`](https://github.com/gu-lang233/livehime-plugins/releases/download/spout2-v1.0.0/dsh-spout2-v1.0.0.zip)
+- SHA-256 校验值见 Release 说明。
+
+安装步骤：
+
+1. 完全退出 bilibili 直播姬（以及可能占用 `dsh-spout2.dll` 的插件管理器）。
+2. 解压发行包，得到 `dsh-spout2/` 目录。把其中的 `plugins` 和 `data` 复制到直播姬版本目录
+   （即 `livehime.exe` 所在目录，例如 `D:\bilibili直播姬\livehime\8.17.1.11402`），
+   提示同名文件时选择覆盖。
+   - 也可以在直播姬插件管理器的「插件管理」页点击「安装插件包...」，选择解压后的
+     `dsh-spout2` 目录。
+3. 启动直播姬。插件只负责提供 `spout_capture` 源，安装插件本身不会自动往场景里添加源。
+4. 用直播姬插件管理器的「属性面板」页选择 `dsh-spout2.dll` → `Spout2 捕获 (spout_capture) [input]`，
+   点击「添加到直播姬」即可在当前场景中创建「Spout2 捕获」源；选中已有实例并点击
+   「应用到场景」可保存属性。
+
+详细说明见 [`plugins/spout2/docs/usage.md`](plugins/spout2/docs/usage.md)。
+
+## 仓库结构
+
+```text
+livehime-plugins/
+  plugins/
+    spout2/                       # dsh-spout2 插件
+      src/dsh_spout2.cpp
+      include/obsconfig.h
+      data/locale/*.ini
+      docs/usage.md
+      docs/images/manager-properties.png
+      README.md
+      VERSION
+  third_party/
+    obs/libobs/                   # OBS Studio 32.0.4 libobs 接口头文件
+    spout2/                       # SpoutLibrary 头文件、导入库、64 位 DLL
+  scripts/
+    build.ps1                     # 构建 dsh-spout2
+    make_obs_lib.ps1              # 从本机直播姬 obs.dll 生成导入库
+    package_release.py            # 生成发行 zip
+  LICENSE                         # GPL-2.0-only
+  LICENSES/                       # 第三方许可证文本
+  THIRD_PARTY_NOTICES.md
+  CHANGELOG.md
+```
+
+## 从源码构建
+
+环境要求：
+
+- Windows 10/11 x64
+- Visual Studio 2022 的 MSVC x64 C++ 工具链（`vcvars64.bat`）
+- 本机已安装 bilibili 直播姬（构建脚本需要从其 `obs.dll` 生成 `obs.lib`）
+- Windows PowerShell 5.1 或 PowerShell 7
+- 仓库内的 `third_party/obs/libobs`、`third_party/spout2` 已随源码提供
+
+在仓库根目录执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
+```
+
+脚本会自动查找 `vcvars64.bat`、从注册表定位直播姬，并用 `dumpbin`/`lib.exe`
+从 `obs.dll` 导出表生成导入库。如果自动定位失败，可显式指定直播姬版本目录：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1 `
+  -LivehimeDir "D:\bilibili直播姬\livehime\8.17.1.11402"
+```
+
+首次构建生成 `build\obs\obs.lib`；之后可加 `-SkipDeps` 复用。默认输出：
+
+```text
+build\spout2\dsh-spout2.dll
+```
+
+生成发行包（需要 Python 3.9+）：
+
+```powershell
+python .\scripts\package_release.py --out .\dist\dsh-spout2-v1.0.0.zip
+```
+
+## 兼容性与限制
+
+- 实测环境：bilibili 直播姬 **8.17.1.11402**（libobs 32.0.4，64 位，Windows）。
+- 插件仅实现 **接收源**，不提供 Spout2 输出或滤镜。
+- 不依赖 Qt，也不需要 Qt 运行库；属性编辑需配合直播姬插件管理器。
+- OBS 原版 `win-spout.dll` 不能直接放进直播姬（依赖 Qt/OBS 前端且注册相同的
+  `spout_capture` ID）；请以 OBS 的 Spout2 输出等发送端输出画面，直播姬侧使用本插件接收。
+- `SpoutLibrary.dll` 必须和 `dsh-spout2.dll` 放在同一目录（`plugins\`）。
+- 直播姬升级到新版本目录后，需要把插件重新安装到新目录；如果宿主 libobs ABI 变化，
+  需要用对应版本的 libobs 头文件重新构建。
+
+更多配置、sidecar 规则、排错与卸载说明见
+[`plugins/spout2/docs/usage.md`](plugins/spout2/docs/usage.md)。
+
+## 许可证
+
+本项目按 **GPL-2.0-only** 发布（见 [`LICENSE`](LICENSE)）。`dsh-spout2` 的源码改编自
+Off World Live 的 `obs-spout2-plugin` 1.9.0（GPL-2.0-only）；OBS Studio 头文件为
+GPL-2.0-or-later；Spout2 / SpoutLibrary 为 BSD-2-Clause。完整来源、修改说明与
+第三方许可证见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 和
+[`LICENSES/`](LICENSES/)。
+
+## 致谢
+
+- [Off World Live obs-spout2-plugin](https://github.com/Off-World-Live/obs-spout2-plugin)：Spout2 采集逻辑来源
+- [OBS Studio](https://github.com/obsproject/obs-studio)：libobs 接口
+- [Spout2 / SpoutLibrary](https://github.com/leadedge/Spout2)：跨程序 GPU 纹理共享
+- [bilibili 直播姬插件管理器](https://github.com/gu-lang233/livehime-plugin-manager)：OBS 风格属性面板与场景设置工具
