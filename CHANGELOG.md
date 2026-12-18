@@ -4,6 +4,18 @@
 
 - 新增《直播姬插件开发与兼容指南（v0.1）》（`docs/plugin-development.md`）、兼容性矩阵（`docs/compatibility.md`）与插件 ID 登记表（`docs/plugin-registry.md`）；根 README 增加开发文档入口。
 
+## python-v1.0.0 — 2026-12-19
+
+`dsh-python` 首个公开版本。
+
+- 新增 OBS input 源 `dsh_python_script`（中文显示名「Python 脚本」，英文「Python Script」）；每个源实例承载一个 `.py` 脚本。
+- 从 OBS Studio 32.0.4 移植 `obs-scripting` Python 层与 SWIG 生成的 `obspython` 绑定，支持 `import obspython as obs`、`script_description`、`script_defaults`、`script_properties`、`script_load`、`script_update`、`script_unload`、`script_tick` 等入口。
+- 自带 `obspython.py` 与 `_obspython.pyd`；`dsh-python.dll` 不直接导入 `python313.dll`，无需把 Python 加入 `PATH`。支持 Python 3.13 x64，自动从 `DSH_PYTHON_HOME`、注册表安装路径与常见目录探测，也可在源属性 `python_home` 中指定。
+- 属性页在脚本自己的属性下方附加「Python 脚本加载器」分组：`script_path`、`python_home`、`auto_load`、重新加载、卸载与只读状态；脚本默认值合并进场景 settings，用户设置优先。
+- 支持脚本属性按钮、重新加载、卸载、中文安装路径与脚本路径；已在直播姬 libobs 32.0.4 + Python 3.13.5 的属性宿主中验证。
+- 不提供 OBS 前端 API；Python 运行时与标准库不随发行包分发。
+- 仓库新增 `scripts/build_python.ps1`、`scripts/package_python_release.py`、`third_party/obs-scripting/`、`third_party/w32-pthreads/`、`plugins/python/generated/`，以及插件 README、使用说明、示例脚本与第三方许可声明。
+
 ## spout2-v1.0.0 — 2026-12-19
 
 `dsh-spout2` 首个公开版本。

@@ -17,12 +17,15 @@
 | 插件 | 模块 / DLL | 数据目录 | OBS 类型 ID | 类型 | 状态 | 备注 |
 |---|---|---|---|---|---|---|
 | `dsh-spout2` | `dsh-spout2` / `dsh-spout2.dll` | `data\plugins\dsh-spout2\` | `spout_capture` | input（视频源） | 已发布 1.0.0 | 中文显示名「Spout2 捕获」、英文「Spout2 Capture」；`spout_capture` 为兼容 Spout2 生态的已登记例外；与 OBS 原版 `win-spout.dll` 冲突，不可同时加载 |
+| `dsh-python` | `dsh-python` / `dsh-python.dll` | `data\plugins\dsh-python\` | `dsh_python_script` | input（脚本源） | 已发布 1.0.0 | 中文显示名「Python 脚本」、英文「Python Script」；每个源实例承载一个 `.py` 脚本；运行时需要用户安装 Python 3.13 x64 |
 
 辅助运行库（不是 OBS 模块，不注册类型）：
 
 | 依赖 | 分发位置 | 说明 |
 |---|---|---|
 | `SpoutLibrary.dll` | `plugins\SpoutLibrary.dll`（与 `dsh-spout2.dll` 同目录） | Spout2 运行库，BSD-2-Clause；不导出 `obs_module_load` |
+| `obspython.py`、`_obspython.pyd` | `data\plugins\dsh-python\python\` | `dsh-python` 的 Python 绑定与 SWIG 扩展，随插件加载；不是 OBS 模块，不导出 `obs_module_load` |
+| Python 3.13 x64（外部） | 用户系统安装；不在发行包内 | 解释器与标准库；`dsh-python` 通过 `python313.dll` 加载，不由直播姬提供 |
 
 ## 外部/测试组件（仅记录，不属于本仓库发布）
 
@@ -34,3 +37,4 @@
 ## 变更记录
 
 - 2026-12-19：初始登记 `dsh-spout2` 1.0.0（`spout_capture`），记录测试用外部组件。
+- 2026-12-19：登记 `dsh-python` 1.0.0（`dsh_python_script`）及其数据目录内的 Python 绑定文件。
