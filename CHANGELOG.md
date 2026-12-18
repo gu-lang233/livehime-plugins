@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 新增《直播姬插件开发与兼容指南（v0.1）》（`docs/plugin-development.md`）、兼容性矩阵（`docs/compatibility.md`）与插件 ID 登记表（`docs/plugin-registry.md`）；根 README 增加开发文档入口。
+
 ## spout2-v1.0.0 — 2026-12-19
 
 `dsh-spout2` 首个公开版本。

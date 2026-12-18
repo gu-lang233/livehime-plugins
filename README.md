@@ -59,11 +59,21 @@ livehime-plugins/
     build.ps1                     # 构建 dsh-spout2
     make_obs_lib.ps1              # 从本机直播姬 obs.dll 生成导入库
     package_release.py            # 生成发行 zip
+  docs/
+    plugin-development.md         # 直播姬插件开发与兼容指南
+    compatibility.md              # 已验证的版本/插件矩阵
+    plugin-registry.md            # 插件模块与类型 ID 登记表
   LICENSE                         # GPL-2.0-only
   LICENSES/                       # 第三方许可证文本
   THIRD_PARTY_NOTICES.md
   CHANGELOG.md
 ```
+
+## 开发文档
+
+- [直播姬插件开发与兼容指南（v0.1）](docs/plugin-development.md)：宿主适配边界、模块与属性约定、场景写入、构建发行与测试门槛。
+- [兼容性矩阵](docs/compatibility.md)：已实测的宿主/插件组合与未验证范围。
+- [插件 ID 与模块名登记表](docs/plugin-registry.md)：本仓库模块名、DLL、类型 ID 与冲突说明。
 
 ## 从源码构建
 

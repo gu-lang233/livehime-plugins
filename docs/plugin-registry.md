@@ -1,0 +1,36 @@
+# 插件 ID 与模块名登记表
+
+> 最后更新：2026-12-19
+
+本表记录本仓库发布的插件模块与 OBS 源/滤镜类型 ID，避免类型冲突，并为管理器、文档和兼容性测试提供稳定名称。
+
+## 登记规则
+
+1. 每个插件先在这里登记，再提交首个发行版本（【约定】）。
+2. 新插件的模块名使用 `dsh-<slug>`，DLL 为 `<module>.dll`，数据目录为 `data\plugins\<module>\`。
+3. 新插件的 OBS source/filter 类型 ID 应当使用 `dsh_` 前缀，例如 `dsh_<slug>_source`；同一插件注册多个类型时，在表中逐条列出。
+4. 不得注册其他已登记插件的类型 ID。若为兼容 OBS 生态必须使用通用名（例如 `spout_capture`），须在表内注明冲突和共生限制。
+5. 重命名模块名、DLL 名或类型 ID 属于破坏性变更，必须提升版本并提供迁移说明。
+
+## 本仓库插件
+
+| 插件 | 模块 / DLL | 数据目录 | OBS 类型 ID | 类型 | 状态 | 备注 |
+|---|---|---|---|---|---|---|
+| `dsh-spout2` | `dsh-spout2` / `dsh-spout2.dll` | `data\plugins\dsh-spout2\` | `spout_capture` | input（视频源） | 已发布 1.0.0 | 中文显示名「Spout2 捕获」、英文「Spout2 Capture」；`spout_capture` 为兼容 Spout2 生态的已登记例外；与 OBS 原版 `win-spout.dll` 冲突，不可同时加载 |
+
+辅助运行库（不是 OBS 模块，不注册类型）：
+
+| 依赖 | 分发位置 | 说明 |
+|---|---|---|
+| `SpoutLibrary.dll` | `plugins\SpoutLibrary.dll`（与 `dsh-spout2.dll` 同目录） | Spout2 运行库，BSD-2-Clause；不导出 `obs_module_load` |
+
+## 外部/测试组件（仅记录，不属于本仓库发布）
+
+| 组件 | 来源 | OBS 类型 ID | 类型 | 备注 |
+|---|---|---|---|---|
+| `obs-composite-blur` 1.5.2 | 第三方 OBS 插件 | `obs_composite_blur` | filter | 管理器兼容性测试使用；不作为本仓库发行内容 |
+| OBS `win-spout` 1.9.0 | Off World Live / OBS 生态 | 含 `spout_capture` 等（不逐一登记） | input/output/filter | 依赖 Qt 与 OBS 前端，不可直接装入 livehime；与 `dsh-spout2` 的 `spout_capture` 冲突 |
+
+## 变更记录
+
+- 2026-12-19：初始登记 `dsh-spout2` 1.0.0（`spout_capture`），记录测试用外部组件。
