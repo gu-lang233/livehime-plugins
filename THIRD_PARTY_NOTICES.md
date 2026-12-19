@@ -35,24 +35,34 @@ bilibili、OBS Project、Off World Live 及 Spout2 作者无隶属关系。
 OBS 数据/插件目录名称。
 
 `third_party/obs-scripting/` 来自 OBS Studio 32.0.4 的 `shared/obs-scripting`
-（Python 脚本层、`cstrcache`、`obspython/obspython.i`）；`third_party/w32-pthreads/`
-来自同一版本的 `deps/w32-pthreads`；
+（Python 脚本层、`cstrcache`、`obspython/obspython.i`）及 `frontend/api/obs-frontend-api.h`
+（`obs-frontend-api.h`）；`third_party/w32-pthreads/` 来自同一版本的 `deps/w32-pthreads`；
 `plugins/python/generated/` 中的 `obspython.py`、`obspython_wrap.c`、
-`obspython.h`、`swig/swigpyrun.h` 由 `obspython.i` 通过 SWIG 4.5.1 生成。
+`obspython.h`、`swig/swigpyrun.h` 由 `obspython.i` 通过 SWIG 4.5.1 以
+`-DENABLE_UI` 生成（v1.1.0 起包含 OBS 前端绑定与事件常量）。
 这些 OBS 源码/生成物按 GPL-2.0-or-later 使用。本项目的主要修改：
 
 - `obs-scripting-python-import.c`：将动态加载的 Python 上限从 3.12 提高到 3.13，
   补充运行时解析的 Python C API 指针；
 - `obs-scripting-python.c`：为 `SCRIPT_DIR` 提供默认值，在导入 `obspython` 前把
   插件自带 `data\plugins\dsh-python\python` 追加到 `sys.path`，使用运行时 API；
+- `obs-scripting-python-frontend.c`（v1.1.0）：保留上游前端包装器并编入插件；
+  `get_current_scene` 改经本项目的 `dsh_frontend_get_current_scene()`，事件回调
+  注册/移除改经 `dsh_frontend_add_event_callback()` / `dsh_frontend_remove_event_callback()`；
 - `swig/swigpyrun.h`：将 Python 3.13 新增的直接类型查询分支改为运行时回退；
-- `plugins/python/src/stub_frontend.c` 与 `plugins/python/src/dsh_python.cpp`：
-  本项目编写的无 UI 存根、直播姬源插件、属性页与脚本生命周期逻辑。
+- `plugins/python/src/dsh_python.cpp`：本项目编写的直播姬源插件、Python 查找、
+  属性页、脚本生命周期、活动脚本计数与延后终结逻辑；
+- `plugins/python/src/dsh_frontend_compat.cpp`：本项目自行编写（GPL-2.0-only）的
+  直播姬前端有限兼容层——从 main canvas / 直播姬持久状态解析当前场景，用直播姬
+  顶层窗口的自定义消息把合成的 `OBS_FRONTEND_EVENT_FINISHED_LOADING` 派发到 UI
+  线程，支持待派发取消并在卸载时恢复原窗口过程。它不修改直播姬宿主 DLL，也不是
+  OBS 上游完整 frontend 实现。
 
 `dsh-python` 的详细第三方声明见 `plugins/python/THIRD_PARTY_NOTICES.md`。
 
-本仓库与发行包不包含 OBS Studio 的可执行文件、`obs.dll` 或任何 OBS 插件。
-`scripts/make_obs_lib.ps1` 在构建时从用户本机安装的直播姬 `obs.dll` 生成导入库。
+本仓库与发行包不包含 OBS Studio 的可执行文件、`obs.dll`、`obs-frontend-api.dll`
+或任何 OBS 插件。`scripts/make_obs_lib.ps1` 在构建时从用户本机安装的直播姬
+`obs.dll` 与 `obs-frontend-api.dll` 导出表生成导入库（仅构建期使用，不随发行包分发）。
 
 ## Spout2 / SpoutLibrary
 

@@ -20,30 +20,52 @@
 测试环境：bilibili 直播姬 8.17.1.11402（libobs 32.0.4，64 位）、
 Python 3.13.5 x64、直播姬插件管理器 v1.0.0。
 
+**属性宿主与基础脚本（v1.0.0 起，v1.1.0 回归）：**
+
 - 从仓库脚本构建 `dsh-python.dll`、`_obspython.pyd`、`obspython.py`；
-- 在 `props_host`（使用直播姬 `obs.dll`）中注册源、创建实例并加载脚本；
+- 在 `props_host`（使用直播姬 `obs.dll` 与宿主的 `obs-frontend-api.dll`）中注册源、
+  创建实例、写出属性树并加载脚本；
 - 无 Python 的 `PATH` 下自动探测 `C:\Users\<用户>\AppData\Local\Programs\Python\Python313`
   并初始化 Python 3.13；
 - Python 脚本回调 `script_load`、`script_update`、`script_unload`、属性按钮；
 - 脚本属性与「Python 脚本加载器」分组一同由属性面板读取；
 - 脚本默认值与用户设置的合并、重新加载、卸载、关闭自动加载、空路径、
   不存在的脚本、无效 `python_home`；
-- 含中文字符的安装目录与脚本路径（Windows UTF-8 路径）。
+- 含中文字符的安装目录与脚本路径（Windows UTF-8 路径）；
+- 创建 `threading.Thread`/HTTP 服务的脚本在 helper 预览中能停止并退出，不再挂起。
+
+**真实直播姬进程（v1.1.0 新增，bilibili 直播姬 8.17.1.11402）：**
+
+- 用未修改的 `obs_netease_card.py` 实测：Python 运行时初始化；脚本启动
+  `http://127.0.0.1:17890/`（HTTP 200）并连接 `127.0.0.1:9222` CDP；
+- `obs_frontend_get_current_scene()` 返回直播姬当前场景 `Scene 2_1`；
+- 脚本注册的 `OBS_FRONTEND_EVENT_FINISHED_LOADING` 回调由插件在**直播姬 UI 线程**
+  派发一次，脚本创建 `browser_source`「网易云音乐卡片」并加入 `Scene 2_1`，
+  obs-browser 正常加载 `url=http://127.0.0.1:17890/`；
+- 脚本的 `obs.timer_add(..., 1500)` 周期回调与 Python 后台线程正常运行；
+- 关闭直播姬时脚本卸载（`Unloaded python script: obs_netease_card.py`），窗口过程恢复，
+  无崩溃、无挂起；
+- 场景集合保存后含新卡片源（768×377）与 `Scene 2_1` 中 id 112 的项，位置 (576, 351)；
+  再次启动复用已有源、不重复创建，再次关闭后场景仍保持 20 个源、无重复/悬空引用。
+
+直播姬未内置 `obs-websocket`：网易云卡片脚本连接 4455 端口失败会记录
+`obs-websocket 音量表不可用 ... 波形先用动画`，这是脚本自带降级，卡片主体仍正常。
+其他脚本、其他 OBS 前端事件与超长时间运行未逐一验证。
 
 更完整的宿主/插件兼容性矩阵见仓库的 `docs/compatibility.md`。
 
 ## 2. 发行包与安装文件
 
-发行包 `dsh-python-v1.0.0.zip` 解压后是 `dsh-python/` 目录。安装到直播姬
+发行包 `dsh-python-v1.1.0.zip` 解压后是 `dsh-python/` 目录。安装到直播姬
 版本目录（含 `livehime.exe`，例如 `D:\bilibili直播姬\livehime\8.17.1.11402`）：
 
 | 发行包路径 | 目标路径（相对直播姬版本目录） | 说明 |
 |---|---|---|
-| `plugins\dsh-python.dll` | `plugins\dsh-python.dll` | 插件主模块（OBS 模块） |
+| `plugins\dsh-python.dll` | `plugins\dsh-python.dll` | 插件主模块（OBS 模块）；对宿主 `obs-frontend-api.dll` 延迟导入 |
 | `data\plugins\dsh-python\locale\en-US.ini` | 同左 | 英文界面文本 |
 | `data\plugins\dsh-python\locale\zh-CN.ini` | 同左 | 中文界面文本 |
 | `data\plugins\dsh-python\python\obspython.py` | 同左 | `import obspython as obs` 的 Python 封装 |
-| `data\plugins\dsh-python\python\_obspython.pyd` | 同左 | 由 OBS `obspython.i` 生成的扩展模块 |
+| `data\plugins\dsh-python\python\_obspython.pyd` | 同左 | 由 OBS `obspython.i`（`ENABLE_UI`）生成并链接宿主 `obs-frontend-api.dll` 的扩展模块 |
 | `docs\usage.md`、`examples\hello_script.py` 等 | 不必复制 | 文档与示例脚本，可留在解压目录 |
 
 安装方法：
@@ -55,6 +77,10 @@ Python 3.13.5 x64、直播姬插件管理器 v1.0.0。
 
 插件不会在安装时启动 Python 或修改场景；只有场景中出现并加载了
 `dsh_python_script` 源时才会初始化 Python 运行时。
+
+直播姬 8.17.1.11402 版本目录自带 `obs-frontend-api.dll`，请保留它。发行包不分发
+该宿主 DLL；`dsh-python.dll` 在正常直播姬进程中加载时该 DLL 已存在，在
+`props_host` / 内嵌属性 helper 等最小宿主中则由插件从 `obs.dll` 同目录显式预加载。
 
 ## 3. 前置条件：Python 3.13 x64
 
@@ -114,6 +140,13 @@ helper 进程，它在自己的私有源里加载脚本。点击脚本按钮、`
 向正在运行的直播姬或场景 JSON 写入改动。场景 JSON 只在点击「应用到场景」时
 由管理器保存；直播姬中实际加载脚本发生在启动读取场景时。因此修改脚本文件后
 要使其在直播中生效，请退出直播姬、在管理器里保存（或直接重启直播姬）再启动。
+
+**关于 `FINISHED_LOADING` 自动建源：** helper 与 `props_host` 的进程名不是
+`livehime.exe`，没有直播姬 UI 线程，插件会跳过合成的前端初始化事件（日志
+`preview host: skipping synthetic FINISHED_LOADING event`）。所以原
+`obs_netease_card.py` 这类“收到 `FINISHED_LOADING` 才创建浏览器源”的脚本在预览
+属性页里可以加载并显示属性，但不会在 helper 的私有进程里创建卡片源；实际建源、
+入场景、位置调整与持久化要在真实直播姬中验证。真实直播姬里的行为见第 5.4 节。
 
 如果脚本加载失败，状态栏会显示错误；常见原因见第 8 节。
 
@@ -177,6 +210,43 @@ def on_click(props, prop):
 合并脚本默认值并再次调用 `obs_script_update`，因此日志中可能看到两次
 `script_update`。脚本应把 `script_update` 当作幂等的设置应用回调。
 
+### 5.4 OBS 前端 API 兼容范围（v1.1.0）
+
+直播姬版本目录自带 `obs-frontend-api.dll`，但它没有调用
+`obs_frontend_set_callbacks_internal` 设置 OBS 的 frontend callbacks。因此
+原生 `obs_frontend_get_current_scene()` 会记录 `... with no callbacks!` 并返回空，
+原生 `obs_frontend_add_event_callback()` 是空操作。v1.1.0 在插件内提供以下兼容：
+
+| 接口 | 插件行为 | 状态 |
+|---|---|---|
+| `obs.obs_frontend_get_current_scene()` | 先查 libobs main canvas 的频道/活动场景；直播姬就绪前 fallback 读取 `%LOCALAPPDATA%\bililive\User Data\<id>\Preferences` 的 `livehime.livemodel.h_scene_name`/`v_scene_name`，再按修改时间查各 profile 的 `Scene Collection\*.json` 中 `current_scene`，用 `obs_get_source_by_name` 返回场景强引用 | 真实直播姬实测返回 `Scene 2_1` |
+| `obs.obs_frontend_add_event_callback(cb, data)` | 仅当宿主进程为 `livehime.exe`：把合成的 `OBS_FRONTEND_EVENT_FINISHED_LOADING`（事件枚举值来自 OBS 32.0.4）投递到直播姬 UI 线程调用一次 `cb(event, data)`。其他事件不送出。helper/`props_host` 预览直接跳过 | 实测原脚本在 UI 线程回调中创建并加入 `browser_source` |
+| `obs.obs_frontend_remove_event_callback(cb, data)` | 若对应合成事件尚未派发，则标记取消并移除，不再调用 Python 回调 | 已实现；真实直播姬测试退出路径覆盖 |
+| 其余 `obs_frontend_*`（SWIG 生成的 56 个封装中的其他函数） | 由 `_obspython.pyd` 直接调用宿主的 `obs-frontend-api.dll`；宿主 callbacks 为空时通常记录错误并返回空/失败 | 不在兼容保证范围 |
+
+实现要点与约束：
+
+- UI 线程派发使用插件自建的窗口消息桥：在直播姬进程里枚举当前进程首个可见且有
+  标题的顶层窗口，子类化其窗口过程，以注册的自定义消息把任务排到该 UI 线程执行；
+  模块卸载时恢复原窗口过程。livehime 没有安装 OBS 的 `OBS_TASK_UI` 处理器，
+  所以不能使用 `obs_queue_task(OBS_TASK_UI, ...)`。
+- 为什么必须走 UI 线程：直播姬依赖 libobs 的 `item_add` 等 signal 同步维护其私有
+  UI 代理数据结构。脚本若在 OBS timer 或工作线程直接调用 `obs_scene_add`，会访问
+  冲突并崩溃（实测 `bililive.dll` 红黑树插入处 `c0000005`）。插件只保证合成的
+  `FINISHED_LOADING` 回调在 UI 线程；**脚本自己的 `timer_add`、tick、线程回调仍在
+  原线程运行**，不要在那些回调里直接增加/删除场景项。首次建源应放在
+  `FINISHED_LOADING` 回调里；后续周期逻辑只需更新已存在源的属性/位置。
+- 直播姬不会发送真正的“工程加载完成”事件；插件在脚本注册回调后异步合成一次
+  `FINISHED_LOADING`。因此注册时场景可能已加载完毕，但脚本按 OBS 事件写法仍然可用。
+- 回调在派发前被 `remove_event_callback` 取消时会安全跳过；若未能找到可用的
+  livehime UI 窗口，则不派发初始化事件并记录
+  `no livehime UI window available; FINISHED_LOADING not dispatched`。
+- 只保证 `obs_netease_card.py` 使用的上述两三个接口及本页列出的范围。依赖 OBS
+  主窗口菜单/dock、完整实时事件流（场景切换、录制开始等）、save 回调、profile/场景
+  集合切换或推流/录制前端控制的脚本不在保证范围。
+- 真实直播姬没有 `obs-websocket` 插件；连接 `127.0.0.1:4455` 的实时音量表功能会失败。
+  原网易云卡片脚本会警告并退回动画波形，不影响 HTTP 卡片页面与浏览器源。
+
 ## 6. 配置与场景 JSON
 
 ### 6.1 场景 settings
@@ -230,12 +300,21 @@ def on_click(props, prop):
 5. **按钮**：`重新加载脚本` 对已加载脚本调用 `obs_script_reload`（unload →
    load → 合并默认值/update）；未加载但有路径时尝试加载。`卸载脚本` 销毁当前
    脚本对象，保留路径和设置。
-6. **源销毁**：`obs_script_destroy` 卸载脚本；模块卸载时若 Python 曾成功初始化，
-   调用 `obs_scripting_unload` 做 `Py_Finalize`。
+6. **源销毁**：`obs_script_destroy` 卸载脚本，插件递减活动脚本计数。`obs_frontend`
+   的 UI 事件桥只负责把初始化回调送到直播姬 UI 线程；脚本自己的 timer/tick/线程
+   仍由 OBS scripting 在各自线程调用。
+7. **模块卸载**：先调用 `dsh_frontend_shutdown()` 恢复被接管的直播姬窗口过程。
+   若所有脚本已销毁（活动计数为 0）且 Python 曾成功初始化，调用
+   `obs_scripting_unload` 做 `Py_Finalize`；若源析构线程仍在执行 `script_unload`
+   （活动计数大于 0），则把 Python 终结延后到进程退出并记录
+   `N script(s) still unloading; deferring Python finalization to process exit`，
+   避免和析构线程并发终结 Python 导致死锁。真实直播姬正常关闭时仍会执行脚本的
+   `script_unload` 与 OBS scripting 的卸载日志。
 
-`dsh-python.dll` 自身不导入 `python313.dll`（PE 导入表只含 `obs.dll` 与系统/MSVC
-运行库）；`_obspython.pyd` 在 Python 运行时加载后才导入，因此不需要把 Python
-安装目录加入 `PATH`，也不会把 Python 3.13 运行库复制进发行包。
+`dsh-python.dll` 自身不导入 `python313.dll`（PE 导入表含 `obs.dll`、
+`obs-frontend-api.dll`（延迟导入）与系统/MSVC 运行库）；`_obspython.pyd` 在 Python
+运行时加载后才导入 `python313.dll`，因此不需要把 Python 安装目录加入 `PATH`，
+也不会把 Python 3.13 运行库复制进发行包。
 
 ## 8. 排错
 
@@ -253,10 +332,17 @@ def on_click(props, prop):
 | 脚本属性按钮无反应 | 管理器预览进程中的按钮只写 helper 的日志/状态；确认脚本的 `obs_properties_add_button` 回调返回值并查看 `[Python: ...]` 日志 |
 | 脚本里的第三方包找不到 | 插件使用探测到的 Python 3.13 环境；用该解释器的 `python -m pip install <包>` 安装到它的 `site-packages` |
 | 管理器显示 `DSHPythonScript` 等原始文本 | 没加载到 locale 文件；确认 `data\plugins\dsh-python\locale\*.ini` 已复制，且管理器使用正确的直播姬版本目录 |
+| 日志 `preview host: skipping synthetic FINISHED_LOADING event`；预览里没有自动出现卡片源 | 这是属性 helper/`props_host` 的预期行为；在真实直播姬中启动已保存的场景验证建源 |
+| 日志 `Tried to call obs_frontend_xxx with no callbacks!` | 宿主 `obs-frontend-api.dll` 的 callbacks 为空；只有第 5.4 节列出的子集由插件兼容，其余前端接口未实现 |
+| 日志 `obs-websocket 音量表不可用 ... 波形先用动画` | 直播姬不带 obs-websocket；这是原网易云卡片脚本的降级警告，卡面仍工作。需要实时波形可自行提供兼容的 4455 服务或在脚本里关闭 `spectrum` |
+| 添加卡片源后直播姬崩溃，或卡片反复“已创建”又立刻销毁 | 确认使用 v1.1.0 且脚本在 `OBS_FRONTEND_EVENT_FINISHED_LOADING` 回调（由插件切到 UI 线程）中建源；不要在 timer/tick/工作线程直接 `obs_scene_add`。旧 v1.0.0 没有前端绑定/兼容层 |
+| `LoadLibrary ... dsh-python.dll ... 找不到指定的模块` / `obs_open_module` 失败 | 宿主目录缺少 `obs-frontend-api.dll` 或构建产物不匹配；确认直播姬 8.17.1.11402 文件完整，并且打包的是 v1.1.0 的 DLL 与 `_obspython.pyd`。属性 helper 应从直播姬版本目录运行，使其能用该处 `obs.dll` |
+| 关闭预览或脚本时卡住/退出码 `0xC0000005` | 使用 v1.1.0；旧的 Python finalize 并发缺陷已通过活动脚本计数和延后终结修复。若脚本自己的线程阻止退出，检查其 `script_unload` 是否 join |
 
-OBS 前端 API（`obs_frontend_*`）在直播姬中不存在，相关调用会失败；这是与完整
-OBS Studio 的主要差异。依赖 OBS 前端菜单/工程/推流上下文的脚本需要改为仅使用
-libobs 与 `obspython` 的基础接口。
+与完整 OBS Studio 的主要差异：直播姬没有设置 OBS 前端 callbacks，也不会发出真实
+的前端事件。插件只补第 5.4 节的常用子集；其他 `obs_frontend_*` 或依赖 OBS 主窗口、
+工程管理、录制/推流前端控制的脚本需要改为仅使用 libobs 与 `obspython` 基础接口，
+或由脚本自行把非必要功能设为可选。
 
 ## 9. 卸载
 
@@ -275,7 +361,8 @@ libobs 与 `obspython` 的基础接口。
 环境要求：
 
 - Windows 10/11 x64；Visual Studio 2022 MSVC x64 工具链（`vcvars64.bat`）；
-- 已安装 bilibili 直播姬（用于从 `obs.dll` 生成 `obs.lib`）；
+- 已安装 bilibili 直播姬 8.17.1.11402（用于从 `obs.dll` 生成 `obs.lib`、从
+  `obs-frontend-api.dll` 生成 `obs-frontend-api.lib`）；
 - Python 3.13 x64（`include\Python.h`、`libs\python313.lib`、`python313.dll`）；
 - 仓库自带 `third_party/obs-scripting`、`third_party/w32-pthreads`、
   `third_party/obs/libobs` 与 `plugins/python/generated`。
@@ -286,9 +373,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_python.ps1 `
 ```
 
 可加 `-PythonDir <Python313根目录>` 指定解释器；首次构建后 `build\obs\obs.lib`
-已存在时可加 `-SkipDeps`。脚本会用 `cl.exe` 编译 `dsh_python.cpp`、OBS scripting
-Python 层、w32-pthreads `pthread.c` 与 `obspython_wrap.c`；插件 DLL 不链接
-`python313.lib`，`_obspython.pyd` 才链接它。默认输出：
+与 `build\obs\obs-frontend-api.lib` 已存在时可加 `-SkipDeps`。脚本会用 `cl.exe`
+编译 `dsh_python.cpp`、`dsh_frontend_compat.cpp`、OBS scripting Python 层与
+`obs-scripting-python-frontend.c`、w32-pthreads `pthread.c`、`cstrcache.cpp` 与
+`obspython_wrap.c`；编译带 `ENABLE_UI`。`dsh-python.dll` 与 `_obspython.pyd` 都链接
+`obs.lib` 与 `obs-frontend-api.lib`，主 DLL 额外用 `/DELAYLOAD:obs-frontend-api.dll`
+并延迟加载前端；插件 DLL 不链接 `python313.lib`，`_obspython.pyd` 才链接它。默认输出：
 
 ```text
 build\python\dsh-python.dll
@@ -299,28 +389,46 @@ build\python\obspython.py
 生成发行包：
 
 ```powershell
-python .\scripts\package_python_release.py --out .\dist\dsh-python-v1.0.0.zip
+python .\scripts\package_python_release.py --out .\dist\dsh-python-v1.1.0.zip
 ```
 
 ### 重新生成 SWIG 绑定（可选）
 
 仓库已提供预生成文件。只有修改 `obspython.i` 或升级 OBS scripting 时才需要
-重新生成。SWIG 4.5.1 不支持 `-py3-stable-abi`，本仓库改用普通 `-python`：
+重新生成。SWIG 4.5.1 不支持旧的 `-py3-stable-abi` 方案，本仓库改用普通 `-python`
+并加 `-DENABLE_UI`（与 `scripts/build_python.ps1` 的 `/DENABLE_UI` 对应）：
 
-使用 SWIG 4.5.1 对 `third_party\obs-scripting\obspython\obspython.i` 运行
-`swig -python`（包含 `third_party\obs\libobs` 与 `third_party\obs-scripting`
-头文件目录），并把 `obspython.py` 与编译后的 `_obspython.pyd` 放到
-`data\plugins\dsh-python\python\`。生成后需按 `THIRD_PARTY_NOTICES.md` 所述
-重新应用 `swigpyrun.h` 的函数指针适配补丁。
+```powershell
+swig -python -DENABLE_UI `
+  -I third_party\obs\libobs -I third_party\obs-scripting `
+  -I plugins\python\generated -I plugins\python\include `
+  -outdir <输出目录> -o <输出目录>\obspython_wrap.c `
+  third_party\obs-scripting\obspython\obspython.i
+```
+
+生成的 `obspython.py` 应包含 `def obs_frontend_get_current_scene(...)`、
+`obs_frontend_add_event_callback` 与 `OBS_FRONTEND_EVENT_*` 常量；生成的
+`obspython_wrap.c` 约 2.7 MB。把 `obspython.py`、`obspython_wrap.c` 覆盖到
+`plugins\python\generated\`，并重新应用 `swigpyrun.h` 的函数指针适配补丁。
+构建产出的 `obspython.py` 与 `_obspython.pyd` 放到
+`data\plugins\dsh-python\python\`。若路径含中文导致 SWIG 问题，可先 `subst` 一个
+ASCII 盘符并设置 `SWIG_LIB` 指向所用 SWIG 的库目录；`-I` 参数需与路径连写。
 
 ## 11. 限制与许可
 
 1. 当前发行版仅支持 Python 3.13 x64 和 libobs 32.0.4 头文件/直播姬 8.17.1.11402；
    其他版本未验证，ABI 变化时需重新构建。
-2. 不提供 OBS 前端 API、OBS 主窗口 UI、脚本管理器对话框；脚本以源实例的形式
-   存在，每个源一个脚本。
-3. 发行包不含 Python 解释器与标准库；不修改系统 Python 环境或 `PATH`。
-4. 这是第三方插件，与 bilibili、OBS Project、Python Software Foundation 无隶属关系。
-5. 许可证：项目 GPL-2.0-only；OBS Studio 32.0.4 scripting 与 libobs 头文件
-   GPL-2.0-or-later；w32-pthreads LGPL-2.1。详见发行包 `LICENSE`、
-   `THIRD_PARTY_NOTICES.md` 与 `LICENSES\`。
+2. OBS 前端只提供第 5.4 节的有限兼容：`obs_frontend_get_current_scene()` 与
+   合成的 `FINISHED_LOADING` 初始化事件（UI 线程派发，可取消）。不提供 OBS 主窗口、
+   菜单/dock、脚本管理器对话框、完整实时事件/save 回调或 profile/推流控制；
+   脚本以源实例的形式存在，每个源一个脚本。
+3. 直播姬的 scene/item 更新要求 UI 线程；只在 `FINISHED_LOADING` 回调里创建场景项，
+   不要在 timer/tick/工作线程直接调用 `obs_scene_add`。此约束不是 OBS 原版的通用
+   保证，而是本插件的已验证用法边界。
+4. `obs-websocket` 不属于直播姬或本插件；依赖它的脚本功能需要降级或另行实现。
+5. 发行包不含 Python 解释器、标准库或宿主 `obs-frontend-api.dll`；不修改系统
+   Python 环境或 `PATH`，也不修改直播姬宿主 DLL。
+6. 这是第三方插件，与 bilibili、OBS Project、Python Software Foundation 无隶属关系。
+7. 许可证：项目与自研兼容层 GPL-2.0-only；OBS Studio 32.0.4 scripting、libobs 与
+   `obs-frontend-api.h` GPL-2.0-or-later；w32-pthreads LGPL-2.1。详见发行包
+   `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `LICENSES\`。

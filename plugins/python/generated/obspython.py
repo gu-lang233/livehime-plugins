@@ -18796,4 +18796,443 @@ def config_has_default_value(config: "config_t *", section: "char const *", name
 
     """
     return _obspython.config_has_default_value(config, section, name)
+OBS_FRONTEND_EVENT_STREAMING_STARTING: "int" = _obspython.OBS_FRONTEND_EVENT_STREAMING_STARTING
+
+OBS_FRONTEND_EVENT_STREAMING_STARTED: "int" = _obspython.OBS_FRONTEND_EVENT_STREAMING_STARTED
+
+OBS_FRONTEND_EVENT_STREAMING_STOPPING: "int" = _obspython.OBS_FRONTEND_EVENT_STREAMING_STOPPING
+
+OBS_FRONTEND_EVENT_STREAMING_STOPPED: "int" = _obspython.OBS_FRONTEND_EVENT_STREAMING_STOPPED
+
+OBS_FRONTEND_EVENT_RECORDING_STARTING: "int" = _obspython.OBS_FRONTEND_EVENT_RECORDING_STARTING
+
+OBS_FRONTEND_EVENT_RECORDING_STARTED: "int" = _obspython.OBS_FRONTEND_EVENT_RECORDING_STARTED
+
+OBS_FRONTEND_EVENT_RECORDING_STOPPING: "int" = _obspython.OBS_FRONTEND_EVENT_RECORDING_STOPPING
+
+OBS_FRONTEND_EVENT_RECORDING_STOPPED: "int" = _obspython.OBS_FRONTEND_EVENT_RECORDING_STOPPED
+
+OBS_FRONTEND_EVENT_SCENE_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_CHANGED
+
+OBS_FRONTEND_EVENT_SCENE_LIST_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_LIST_CHANGED
+
+OBS_FRONTEND_EVENT_TRANSITION_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_TRANSITION_CHANGED
+
+OBS_FRONTEND_EVENT_TRANSITION_STOPPED: "int" = _obspython.OBS_FRONTEND_EVENT_TRANSITION_STOPPED
+
+OBS_FRONTEND_EVENT_TRANSITION_LIST_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_TRANSITION_LIST_CHANGED
+
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED
+
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_LIST_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_COLLECTION_LIST_CHANGED
+
+OBS_FRONTEND_EVENT_PROFILE_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_PROFILE_CHANGED
+
+OBS_FRONTEND_EVENT_PROFILE_LIST_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_PROFILE_LIST_CHANGED
+
+OBS_FRONTEND_EVENT_EXIT: "int" = _obspython.OBS_FRONTEND_EVENT_EXIT
+
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTING: "int" = _obspython.OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTING
+
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED: "int" = _obspython.OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED
+
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPING: "int" = _obspython.OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPING
+
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED: "int" = _obspython.OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED
+
+OBS_FRONTEND_EVENT_STUDIO_MODE_ENABLED: "int" = _obspython.OBS_FRONTEND_EVENT_STUDIO_MODE_ENABLED
+
+OBS_FRONTEND_EVENT_STUDIO_MODE_DISABLED: "int" = _obspython.OBS_FRONTEND_EVENT_STUDIO_MODE_DISABLED
+
+OBS_FRONTEND_EVENT_PREVIEW_SCENE_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_PREVIEW_SCENE_CHANGED
+
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_CLEANUP: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_COLLECTION_CLEANUP
+
+OBS_FRONTEND_EVENT_FINISHED_LOADING: "int" = _obspython.OBS_FRONTEND_EVENT_FINISHED_LOADING
+
+OBS_FRONTEND_EVENT_RECORDING_PAUSED: "int" = _obspython.OBS_FRONTEND_EVENT_RECORDING_PAUSED
+
+OBS_FRONTEND_EVENT_RECORDING_UNPAUSED: "int" = _obspython.OBS_FRONTEND_EVENT_RECORDING_UNPAUSED
+
+OBS_FRONTEND_EVENT_TRANSITION_DURATION_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_TRANSITION_DURATION_CHANGED
+
+OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED: "int" = _obspython.OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED
+
+OBS_FRONTEND_EVENT_VIRTUALCAM_STARTED: "int" = _obspython.OBS_FRONTEND_EVENT_VIRTUALCAM_STARTED
+
+OBS_FRONTEND_EVENT_VIRTUALCAM_STOPPED: "int" = _obspython.OBS_FRONTEND_EVENT_VIRTUALCAM_STOPPED
+
+OBS_FRONTEND_EVENT_TBAR_VALUE_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_TBAR_VALUE_CHANGED
+
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGING: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGING
+
+OBS_FRONTEND_EVENT_PROFILE_CHANGING: "int" = _obspython.OBS_FRONTEND_EVENT_PROFILE_CHANGING
+
+OBS_FRONTEND_EVENT_SCRIPTING_SHUTDOWN: "int" = _obspython.OBS_FRONTEND_EVENT_SCRIPTING_SHUTDOWN
+
+OBS_FRONTEND_EVENT_PROFILE_RENAMED: "int" = _obspython.OBS_FRONTEND_EVENT_PROFILE_RENAMED
+
+OBS_FRONTEND_EVENT_SCENE_COLLECTION_RENAMED: "int" = _obspython.OBS_FRONTEND_EVENT_SCENE_COLLECTION_RENAMED
+
+OBS_FRONTEND_EVENT_THEME_CHANGED: "int" = _obspython.OBS_FRONTEND_EVENT_THEME_CHANGED
+
+OBS_FRONTEND_EVENT_SCREENSHOT_TAKEN: "int" = _obspython.OBS_FRONTEND_EVENT_SCREENSHOT_TAKEN
+
+OBS_FRONTEND_EVENT_CANVAS_ADDED: "int" = _obspython.OBS_FRONTEND_EVENT_CANVAS_ADDED
+
+OBS_FRONTEND_EVENT_CANVAS_REMOVED: "int" = _obspython.OBS_FRONTEND_EVENT_CANVAS_REMOVED
+
+
+def obs_frontend_streaming_start() -> "void":
+    r"""obs_frontend_streaming_start()"""
+    return _obspython.obs_frontend_streaming_start()
+
+def obs_frontend_streaming_stop() -> "void":
+    r"""obs_frontend_streaming_stop()"""
+    return _obspython.obs_frontend_streaming_stop()
+
+def obs_frontend_streaming_active() -> "bool":
+    r"""obs_frontend_streaming_active() -> bool"""
+    return _obspython.obs_frontend_streaming_active()
+
+def obs_frontend_recording_start() -> "void":
+    r"""obs_frontend_recording_start()"""
+    return _obspython.obs_frontend_recording_start()
+
+def obs_frontend_recording_stop() -> "void":
+    r"""obs_frontend_recording_stop()"""
+    return _obspython.obs_frontend_recording_stop()
+
+def obs_frontend_recording_active() -> "bool":
+    r"""obs_frontend_recording_active() -> bool"""
+    return _obspython.obs_frontend_recording_active()
+
+def obs_frontend_recording_pause(pause: "bool") -> "void":
+    r"""
+    obs_frontend_recording_pause(pause)
+
+    Parameters
+    ----------
+    pause: bool
+
+    """
+    return _obspython.obs_frontend_recording_pause(pause)
+
+def obs_frontend_recording_paused() -> "bool":
+    r"""obs_frontend_recording_paused() -> bool"""
+    return _obspython.obs_frontend_recording_paused()
+
+def obs_frontend_recording_split_file() -> "bool":
+    r"""obs_frontend_recording_split_file() -> bool"""
+    return _obspython.obs_frontend_recording_split_file()
+
+def obs_frontend_recording_add_chapter(name: "char const *") -> "bool":
+    r"""
+    obs_frontend_recording_add_chapter(name) -> bool
+
+    Parameters
+    ----------
+    name: char const *
+
+    """
+    return _obspython.obs_frontend_recording_add_chapter(name)
+
+def obs_frontend_replay_buffer_start() -> "void":
+    r"""obs_frontend_replay_buffer_start()"""
+    return _obspython.obs_frontend_replay_buffer_start()
+
+def obs_frontend_replay_buffer_save() -> "void":
+    r"""obs_frontend_replay_buffer_save()"""
+    return _obspython.obs_frontend_replay_buffer_save()
+
+def obs_frontend_replay_buffer_stop() -> "void":
+    r"""obs_frontend_replay_buffer_stop()"""
+    return _obspython.obs_frontend_replay_buffer_stop()
+
+def obs_frontend_replay_buffer_active() -> "bool":
+    r"""obs_frontend_replay_buffer_active() -> bool"""
+    return _obspython.obs_frontend_replay_buffer_active()
+
+def obs_frontend_open_projector(type: "char const *", monitor: "int", geometry: "char const *", name: "char const *") -> "void":
+    r"""
+    obs_frontend_open_projector(type, monitor, geometry, name)
+
+    Parameters
+    ----------
+    type: char const *
+    monitor: int
+    geometry: char const *
+    name: char const *
+
+    """
+    return _obspython.obs_frontend_open_projector(type, monitor, geometry, name)
+
+def obs_frontend_save() -> "void":
+    r"""obs_frontend_save()"""
+    return _obspython.obs_frontend_save()
+
+def obs_frontend_defer_save_begin() -> "void":
+    r"""obs_frontend_defer_save_begin()"""
+    return _obspython.obs_frontend_defer_save_begin()
+
+def obs_frontend_defer_save_end() -> "void":
+    r"""obs_frontend_defer_save_end()"""
+    return _obspython.obs_frontend_defer_save_end()
+
+def obs_frontend_get_streaming_output() -> "obs_output_t *":
+    r"""obs_frontend_get_streaming_output() -> obs_output_t *"""
+    return _obspython.obs_frontend_get_streaming_output()
+
+def obs_frontend_get_recording_output() -> "obs_output_t *":
+    r"""obs_frontend_get_recording_output() -> obs_output_t *"""
+    return _obspython.obs_frontend_get_recording_output()
+
+def obs_frontend_get_replay_buffer_output() -> "obs_output_t *":
+    r"""obs_frontend_get_replay_buffer_output() -> obs_output_t *"""
+    return _obspython.obs_frontend_get_replay_buffer_output()
+
+def obs_frontend_get_profile_config() -> "config_t *":
+    r"""obs_frontend_get_profile_config() -> config_t *"""
+    return _obspython.obs_frontend_get_profile_config()
+
+def obs_frontend_get_global_config() -> "config_t *":
+    r"""obs_frontend_get_global_config() -> config_t *"""
+    return _obspython.obs_frontend_get_global_config()
+
+def obs_frontend_get_app_config() -> "config_t *":
+    r"""obs_frontend_get_app_config() -> config_t *"""
+    return _obspython.obs_frontend_get_app_config()
+
+def obs_frontend_get_user_config() -> "config_t *":
+    r"""obs_frontend_get_user_config() -> config_t *"""
+    return _obspython.obs_frontend_get_user_config()
+
+def obs_frontend_set_streaming_service(service: "obs_service_t *") -> "void":
+    r"""
+    obs_frontend_set_streaming_service(service)
+
+    Parameters
+    ----------
+    service: obs_service_t *
+
+    """
+    return _obspython.obs_frontend_set_streaming_service(service)
+
+def obs_frontend_get_streaming_service() -> "obs_service_t *":
+    r"""obs_frontend_get_streaming_service() -> obs_service_t *"""
+    return _obspython.obs_frontend_get_streaming_service()
+
+def obs_frontend_save_streaming_service() -> "void":
+    r"""obs_frontend_save_streaming_service()"""
+    return _obspython.obs_frontend_save_streaming_service()
+
+def obs_frontend_preview_program_mode_active() -> "bool":
+    r"""obs_frontend_preview_program_mode_active() -> bool"""
+    return _obspython.obs_frontend_preview_program_mode_active()
+
+def obs_frontend_set_preview_program_mode(enable: "bool") -> "void":
+    r"""
+    obs_frontend_set_preview_program_mode(enable)
+
+    Parameters
+    ----------
+    enable: bool
+
+    """
+    return _obspython.obs_frontend_set_preview_program_mode(enable)
+
+def obs_frontend_preview_program_trigger_transition() -> "void":
+    r"""obs_frontend_preview_program_trigger_transition()"""
+    return _obspython.obs_frontend_preview_program_trigger_transition()
+
+def obs_frontend_set_preview_enabled(enable: "bool") -> "void":
+    r"""
+    obs_frontend_set_preview_enabled(enable)
+
+    Parameters
+    ----------
+    enable: bool
+
+    """
+    return _obspython.obs_frontend_set_preview_enabled(enable)
+
+def obs_frontend_preview_enabled() -> "bool":
+    r"""obs_frontend_preview_enabled() -> bool"""
+    return _obspython.obs_frontend_preview_enabled()
+
+def obs_frontend_get_current_preview_scene() -> "obs_source_t *":
+    r"""obs_frontend_get_current_preview_scene() -> obs_source_t *"""
+    return _obspython.obs_frontend_get_current_preview_scene()
+
+def obs_frontend_set_current_preview_scene(scene: "obs_source_t *") -> "void":
+    r"""
+    obs_frontend_set_current_preview_scene(scene)
+
+    Parameters
+    ----------
+    scene: obs_source_t *
+
+    """
+    return _obspython.obs_frontend_set_current_preview_scene(scene)
+
+def obs_frontend_take_screenshot() -> "void":
+    r"""obs_frontend_take_screenshot()"""
+    return _obspython.obs_frontend_take_screenshot()
+
+def obs_frontend_take_source_screenshot(source: "obs_source_t *") -> "void":
+    r"""
+    obs_frontend_take_source_screenshot(source)
+
+    Parameters
+    ----------
+    source: obs_source_t *
+
+    """
+    return _obspython.obs_frontend_take_source_screenshot(source)
+
+def obs_frontend_get_virtualcam_output() -> "obs_output_t *":
+    r"""obs_frontend_get_virtualcam_output() -> obs_output_t *"""
+    return _obspython.obs_frontend_get_virtualcam_output()
+
+def obs_frontend_start_virtualcam() -> "void":
+    r"""obs_frontend_start_virtualcam()"""
+    return _obspython.obs_frontend_start_virtualcam()
+
+def obs_frontend_stop_virtualcam() -> "void":
+    r"""obs_frontend_stop_virtualcam()"""
+    return _obspython.obs_frontend_stop_virtualcam()
+
+def obs_frontend_virtualcam_active() -> "bool":
+    r"""obs_frontend_virtualcam_active() -> bool"""
+    return _obspython.obs_frontend_virtualcam_active()
+
+def obs_frontend_reset_video() -> "void":
+    r"""obs_frontend_reset_video()"""
+    return _obspython.obs_frontend_reset_video()
+
+def obs_frontend_open_source_properties(source: "obs_source_t *") -> "void":
+    r"""
+    obs_frontend_open_source_properties(source)
+
+    Parameters
+    ----------
+    source: obs_source_t *
+
+    """
+    return _obspython.obs_frontend_open_source_properties(source)
+
+def obs_frontend_open_source_filters(source: "obs_source_t *") -> "void":
+    r"""
+    obs_frontend_open_source_filters(source)
+
+    Parameters
+    ----------
+    source: obs_source_t *
+
+    """
+    return _obspython.obs_frontend_open_source_filters(source)
+
+def obs_frontend_open_source_interaction(source: "obs_source_t *") -> "void":
+    r"""
+    obs_frontend_open_source_interaction(source)
+
+    Parameters
+    ----------
+    source: obs_source_t *
+
+    """
+    return _obspython.obs_frontend_open_source_interaction(source)
+
+def obs_frontend_open_sceneitem_edit_transform(item: "obs_sceneitem_t *") -> "void":
+    r"""
+    obs_frontend_open_sceneitem_edit_transform(item)
+
+    Parameters
+    ----------
+    item: obs_sceneitem_t *
+
+    """
+    return _obspython.obs_frontend_open_sceneitem_edit_transform(item)
+
+def obs_frontend_get_current_record_output_path() -> "char *":
+    r"""obs_frontend_get_current_record_output_path() -> char *"""
+    return _obspython.obs_frontend_get_current_record_output_path()
+
+def obs_frontend_get_locale_string(string: "char const *") -> "char const *":
+    r"""
+    obs_frontend_get_locale_string(string) -> char const *
+
+    Parameters
+    ----------
+    string: char const *
+
+    """
+    return _obspython.obs_frontend_get_locale_string(string)
+
+def obs_frontend_is_theme_dark() -> "bool":
+    r"""obs_frontend_is_theme_dark() -> bool"""
+    return _obspython.obs_frontend_is_theme_dark()
+
+def obs_frontend_get_last_recording() -> "char *":
+    r"""obs_frontend_get_last_recording() -> char *"""
+    return _obspython.obs_frontend_get_last_recording()
+
+def obs_frontend_get_last_screenshot() -> "char *":
+    r"""obs_frontend_get_last_screenshot() -> char *"""
+    return _obspython.obs_frontend_get_last_screenshot()
+
+def obs_frontend_get_last_replay() -> "char *":
+    r"""obs_frontend_get_last_replay() -> char *"""
+    return _obspython.obs_frontend_get_last_replay()
+
+def obs_frontend_add_undo_redo_action(name: "char const *", undo: "undo_redo_cb const", redo: "undo_redo_cb const", undo_data: "char const *", redo_data: "char const *", repeatable: "bool") -> "void":
+    r"""
+    obs_frontend_add_undo_redo_action(name, undo, redo, undo_data, redo_data, repeatable)
+
+    Parameters
+    ----------
+    name: char const *
+    undo: undo_redo_cb const
+    redo: undo_redo_cb const
+    undo_data: char const *
+    redo_data: char const *
+    repeatable: bool
+
+    """
+    return _obspython.obs_frontend_add_undo_redo_action(name, undo, redo, undo_data, redo_data, repeatable)
+
+def obs_frontend_get_canvases(canvas_list: "struct obs_frontend_canvas_list *") -> "void":
+    r"""
+    obs_frontend_get_canvases(canvas_list)
+
+    Parameters
+    ----------
+    canvas_list: struct obs_frontend_canvas_list *
+
+    """
+    return _obspython.obs_frontend_get_canvases(canvas_list)
+
+def obs_frontend_add_canvas(name: "char const *", ovi: "obs_video_info", flags: "int") -> "obs_canvas_t *":
+    r"""
+    obs_frontend_add_canvas(name, ovi, flags) -> obs_canvas_t *
+
+    Parameters
+    ----------
+    name: char const *
+    ovi: struct obs_video_info *
+    flags: int
+
+    """
+    return _obspython.obs_frontend_add_canvas(name, ovi, flags)
+
+def obs_frontend_remove_canvas(canvas: "obs_canvas_t *") -> "bool":
+    r"""
+    obs_frontend_remove_canvas(canvas) -> bool
+
+    Parameters
+    ----------
+    canvas: obs_canvas_t *
+
+    """
+    return _obspython.obs_frontend_remove_canvas(canvas)
 

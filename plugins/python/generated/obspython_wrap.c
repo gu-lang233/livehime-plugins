@@ -3226,171 +3226,173 @@ SWIG_Python_NonDynamicSetAttr(PyObject *obj, PyObject *name, PyObject *value) {
 #define SWIGTYPE_p_encoder_packet swig_types[14]
 #define SWIGTYPE_p_f_int_p_q_const__char_va_list_p_void__void swig_types[15]
 #define SWIGTYPE_p_f_p_f_p_void__void_p_void_bool__void swig_types[16]
-#define SWIGTYPE_p_f_p_struct_obs_data_p_void__void swig_types[17]
-#define SWIGTYPE_p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void swig_types[18]
-#define SWIGTYPE_p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool swig_types[19]
-#define SWIGTYPE_p_f_p_struct_obs_scene_p_struct_obs_scene_item_p_void__bool swig_types[20]
-#define SWIGTYPE_p_f_p_struct_obs_source_p_struct_obs_source_p_void__void swig_types[21]
-#define SWIGTYPE_p_f_p_void__void swig_types[22]
-#define SWIGTYPE_p_f_p_void_float__float swig_types[23]
-#define SWIGTYPE_p_f_p_void_p_q_const__char__bool swig_types[24]
-#define SWIGTYPE_p_f_p_void_p_q_const__char_p_q_const__char__bool swig_types[25]
-#define SWIGTYPE_p_f_p_void_p_q_const__char_unsigned_int__bool swig_types[26]
-#define SWIGTYPE_p_f_p_void_p_struct_calldata__void swig_types[27]
-#define SWIGTYPE_p_f_p_void_p_struct_gs_texture_p_struct_gs_texture_float_unsigned_int_unsigned_int__void swig_types[28]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_canvas__bool swig_types[29]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_encoder__bool swig_types[30]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_encoder_roi__void swig_types[31]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_module__void swig_types[32]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_output__bool swig_types[33]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_output_int__bool swig_types[34]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_properties_p_struct_obs_property_p_struct_obs_data__bool swig_types[35]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_scene__void swig_types[36]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_service__bool swig_types[37]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_source__bool swig_types[38]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_source__void swig_types[39]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_source_p_q_const__struct_audio_data_bool__void swig_types[40]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_source_p_q_const__struct_obs_source_cea_708__void swig_types[41]
-#define SWIGTYPE_p_f_p_void_p_struct_obs_video_info__bool swig_types[42]
-#define SWIGTYPE_p_f_p_void_p_struct_video_data__void swig_types[43]
-#define SWIGTYPE_p_f_p_void_p_void__void swig_types[44]
-#define SWIGTYPE_p_f_p_void_size_t__p_void swig_types[45]
-#define SWIGTYPE_p_f_p_void_size_t_bool__void swig_types[46]
-#define SWIGTYPE_p_f_p_void_size_t_p_struct_obs_hotkey__bool swig_types[47]
-#define SWIGTYPE_p_f_p_void_size_t_p_struct_obs_hotkey_binding__bool swig_types[48]
-#define SWIGTYPE_p_f_p_void_unsigned_int_unsigned_int__void swig_types[49]
-#define SWIGTYPE_p_f_size_t__p_void swig_types[50]
-#define SWIGTYPE_p_float swig_types[51]
-#define SWIGTYPE_p_graphics_subsystem swig_types[52]
-#define SWIGTYPE_p_gs_color_format swig_types[53]
-#define SWIGTYPE_p_gs_color_space swig_types[54]
-#define SWIGTYPE_p_gs_device swig_types[55]
-#define SWIGTYPE_p_gs_device_loss swig_types[56]
-#define SWIGTYPE_p_gs_display_mode swig_types[57]
-#define SWIGTYPE_p_gs_effect swig_types[58]
-#define SWIGTYPE_p_gs_effect_param swig_types[59]
-#define SWIGTYPE_p_gs_effect_pass swig_types[60]
-#define SWIGTYPE_p_gs_effect_technique swig_types[61]
-#define SWIGTYPE_p_gs_index_buffer swig_types[62]
-#define SWIGTYPE_p_gs_init_data swig_types[63]
-#define SWIGTYPE_p_gs_monitor_info swig_types[64]
-#define SWIGTYPE_p_gs_rect swig_types[65]
-#define SWIGTYPE_p_gs_sampler_info swig_types[66]
-#define SWIGTYPE_p_gs_sampler_state swig_types[67]
-#define SWIGTYPE_p_gs_shader swig_types[68]
-#define SWIGTYPE_p_gs_shader_param swig_types[69]
-#define SWIGTYPE_p_gs_shader_texture swig_types[70]
-#define SWIGTYPE_p_gs_stage_surface swig_types[71]
-#define SWIGTYPE_p_gs_swap_chain swig_types[72]
-#define SWIGTYPE_p_gs_texture swig_types[73]
-#define SWIGTYPE_p_gs_texture_render swig_types[74]
-#define SWIGTYPE_p_gs_timer swig_types[75]
-#define SWIGTYPE_p_gs_timer_range swig_types[76]
-#define SWIGTYPE_p_gs_tvertarray swig_types[77]
-#define SWIGTYPE_p_gs_vb_data swig_types[78]
-#define SWIGTYPE_p_gs_vertex_buffer swig_types[79]
-#define SWIGTYPE_p_gs_window swig_types[80]
-#define SWIGTYPE_p_gs_zstencil_buffer swig_types[81]
-#define SWIGTYPE_p_input_t swig_types[82]
-#define SWIGTYPE_p_int swig_types[83]
-#define SWIGTYPE_p_long_long swig_types[84]
-#define SWIGTYPE_p_lookup_t swig_types[85]
-#define SWIGTYPE_p_matrix3 swig_types[86]
-#define SWIGTYPE_p_matrix4 swig_types[87]
-#define SWIGTYPE_p_media_frames_per_second swig_types[88]
-#define SWIGTYPE_p_obs_audio_data swig_types[89]
-#define SWIGTYPE_p_obs_audio_info swig_types[90]
-#define SWIGTYPE_p_obs_audio_info2 swig_types[91]
-#define SWIGTYPE_p_obs_canvas swig_types[92]
-#define SWIGTYPE_p_obs_cmdline_args swig_types[93]
-#define SWIGTYPE_p_obs_context_data swig_types[94]
-#define SWIGTYPE_p_obs_data swig_types[95]
-#define SWIGTYPE_p_obs_data_array swig_types[96]
-#define SWIGTYPE_p_obs_data_item swig_types[97]
-#define SWIGTYPE_p_obs_display swig_types[98]
-#define SWIGTYPE_p_obs_encoder swig_types[99]
-#define SWIGTYPE_p_obs_encoder_group swig_types[100]
-#define SWIGTYPE_p_obs_encoder_roi swig_types[101]
-#define SWIGTYPE_p_obs_fader swig_types[102]
-#define SWIGTYPE_p_obs_hotkey swig_types[103]
-#define SWIGTYPE_p_obs_hotkey_binding swig_types[104]
-#define SWIGTYPE_p_obs_hotkey_registerer_type swig_types[105]
-#define SWIGTYPE_p_obs_key swig_types[106]
-#define SWIGTYPE_p_obs_key_combination swig_types[107]
-#define SWIGTYPE_p_obs_key_event swig_types[108]
-#define SWIGTYPE_p_obs_missing_file_cb swig_types[109]
-#define SWIGTYPE_p_obs_missing_files_t swig_types[110]
-#define SWIGTYPE_p_obs_module swig_types[111]
-#define SWIGTYPE_p_obs_module_metadata swig_types[112]
-#define SWIGTYPE_p_obs_mouse_event swig_types[113]
-#define SWIGTYPE_p_obs_output swig_types[114]
-#define SWIGTYPE_p_obs_properties swig_types[115]
-#define SWIGTYPE_p_obs_property swig_types[116]
-#define SWIGTYPE_p_obs_scene swig_types[117]
-#define SWIGTYPE_p_obs_scene_item swig_types[118]
-#define SWIGTYPE_p_obs_sceneitem_crop swig_types[119]
-#define SWIGTYPE_p_obs_sceneitem_order_info swig_types[120]
-#define SWIGTYPE_p_obs_service swig_types[121]
-#define SWIGTYPE_p_obs_source swig_types[122]
-#define SWIGTYPE_p_obs_source_audio swig_types[123]
-#define SWIGTYPE_p_obs_source_audio_mix swig_types[124]
-#define SWIGTYPE_p_obs_source_cea_708 swig_types[125]
-#define SWIGTYPE_p_obs_source_frame swig_types[126]
-#define SWIGTYPE_p_obs_source_frame2 swig_types[127]
-#define SWIGTYPE_p_obs_transform_info swig_types[128]
-#define SWIGTYPE_p_obs_video_info swig_types[129]
-#define SWIGTYPE_p_obs_view swig_types[130]
-#define SWIGTYPE_p_obs_volmeter swig_types[131]
-#define SWIGTYPE_p_obs_weak_canvas swig_types[132]
-#define SWIGTYPE_p_obs_weak_encoder swig_types[133]
-#define SWIGTYPE_p_obs_weak_object swig_types[134]
-#define SWIGTYPE_p_obs_weak_output swig_types[135]
-#define SWIGTYPE_p_obs_weak_service swig_types[136]
-#define SWIGTYPE_p_obs_weak_source swig_types[137]
-#define SWIGTYPE_p_os_cpu_usage_info swig_types[138]
-#define SWIGTYPE_p_os_dir swig_types[139]
-#define SWIGTYPE_p_os_dirent swig_types[140]
-#define SWIGTYPE_p_os_glob_info swig_types[141]
-#define SWIGTYPE_p_os_globent swig_types[142]
-#define SWIGTYPE_p_os_inhibit_info swig_types[143]
-#define SWIGTYPE_p_os_proc_memory_usage swig_types[144]
-#define SWIGTYPE_p_p_char swig_types[145]
-#define SWIGTYPE_p_p_config_data swig_types[146]
-#define SWIGTYPE_p_p_f_int_p_q_const__char_va_list_p_void__void swig_types[147]
-#define SWIGTYPE_p_p_graphics_subsystem swig_types[148]
-#define SWIGTYPE_p_p_gs_texture swig_types[149]
-#define SWIGTYPE_p_p_obs_data_array swig_types[150]
-#define SWIGTYPE_p_p_obs_data_item swig_types[151]
-#define SWIGTYPE_p_p_obs_module swig_types[152]
-#define SWIGTYPE_p_p_obs_property swig_types[153]
-#define SWIGTYPE_p_p_obs_scene_item swig_types[154]
-#define SWIGTYPE_p_p_obs_service_resolution swig_types[155]
-#define SWIGTYPE_p_p_os_glob_info swig_types[156]
-#define SWIGTYPE_p_p_unsigned_char swig_types[157]
-#define SWIGTYPE_p_p_void swig_types[158]
-#define SWIGTYPE_p_p_wchar_t swig_types[159]
-#define SWIGTYPE_p_plane swig_types[160]
-#define SWIGTYPE_p_proc_handler swig_types[161]
-#define SWIGTYPE_p_profiler_name_store_t swig_types[162]
-#define SWIGTYPE_p_quat swig_types[163]
-#define SWIGTYPE_p_short swig_types[164]
-#define SWIGTYPE_p_signal_handler swig_types[165]
-#define SWIGTYPE_p_signed_char swig_types[166]
-#define SWIGTYPE_p_size_t swig_types[167]
-#define SWIGTYPE_p_timespec swig_types[168]
-#define SWIGTYPE_p_unsigned_char swig_types[169]
-#define SWIGTYPE_p_unsigned_int swig_types[170]
-#define SWIGTYPE_p_unsigned_long_long swig_types[171]
-#define SWIGTYPE_p_unsigned_short swig_types[172]
-#define SWIGTYPE_p_vec2 swig_types[173]
-#define SWIGTYPE_p_vec3 swig_types[174]
-#define SWIGTYPE_p_vec4 swig_types[175]
-#define SWIGTYPE_p_video_scale_info swig_types[176]
-#define SWIGTYPE_p_video_t swig_types[177]
-#define SWIGTYPE_p_void swig_types[178]
-#define SWIGTYPE_p_wchar_t swig_types[179]
-static swig_type_info *swig_types[181];
-static swig_module_info swig_module = {swig_types, 180, 0, 0, 0, 0};
+#define SWIGTYPE_p_f_p_q_const__char__void swig_types[17]
+#define SWIGTYPE_p_f_p_struct_obs_data_p_void__void swig_types[18]
+#define SWIGTYPE_p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void swig_types[19]
+#define SWIGTYPE_p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool swig_types[20]
+#define SWIGTYPE_p_f_p_struct_obs_scene_p_struct_obs_scene_item_p_void__bool swig_types[21]
+#define SWIGTYPE_p_f_p_struct_obs_source_p_struct_obs_source_p_void__void swig_types[22]
+#define SWIGTYPE_p_f_p_void__void swig_types[23]
+#define SWIGTYPE_p_f_p_void_float__float swig_types[24]
+#define SWIGTYPE_p_f_p_void_p_q_const__char__bool swig_types[25]
+#define SWIGTYPE_p_f_p_void_p_q_const__char_p_q_const__char__bool swig_types[26]
+#define SWIGTYPE_p_f_p_void_p_q_const__char_unsigned_int__bool swig_types[27]
+#define SWIGTYPE_p_f_p_void_p_struct_calldata__void swig_types[28]
+#define SWIGTYPE_p_f_p_void_p_struct_gs_texture_p_struct_gs_texture_float_unsigned_int_unsigned_int__void swig_types[29]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_canvas__bool swig_types[30]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_encoder__bool swig_types[31]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_encoder_roi__void swig_types[32]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_module__void swig_types[33]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_output__bool swig_types[34]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_output_int__bool swig_types[35]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_properties_p_struct_obs_property_p_struct_obs_data__bool swig_types[36]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_scene__void swig_types[37]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_service__bool swig_types[38]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_source__bool swig_types[39]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_source__void swig_types[40]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_source_p_q_const__struct_audio_data_bool__void swig_types[41]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_source_p_q_const__struct_obs_source_cea_708__void swig_types[42]
+#define SWIGTYPE_p_f_p_void_p_struct_obs_video_info__bool swig_types[43]
+#define SWIGTYPE_p_f_p_void_p_struct_video_data__void swig_types[44]
+#define SWIGTYPE_p_f_p_void_p_void__void swig_types[45]
+#define SWIGTYPE_p_f_p_void_size_t__p_void swig_types[46]
+#define SWIGTYPE_p_f_p_void_size_t_bool__void swig_types[47]
+#define SWIGTYPE_p_f_p_void_size_t_p_struct_obs_hotkey__bool swig_types[48]
+#define SWIGTYPE_p_f_p_void_size_t_p_struct_obs_hotkey_binding__bool swig_types[49]
+#define SWIGTYPE_p_f_p_void_unsigned_int_unsigned_int__void swig_types[50]
+#define SWIGTYPE_p_f_size_t__p_void swig_types[51]
+#define SWIGTYPE_p_float swig_types[52]
+#define SWIGTYPE_p_graphics_subsystem swig_types[53]
+#define SWIGTYPE_p_gs_color_format swig_types[54]
+#define SWIGTYPE_p_gs_color_space swig_types[55]
+#define SWIGTYPE_p_gs_device swig_types[56]
+#define SWIGTYPE_p_gs_device_loss swig_types[57]
+#define SWIGTYPE_p_gs_display_mode swig_types[58]
+#define SWIGTYPE_p_gs_effect swig_types[59]
+#define SWIGTYPE_p_gs_effect_param swig_types[60]
+#define SWIGTYPE_p_gs_effect_pass swig_types[61]
+#define SWIGTYPE_p_gs_effect_technique swig_types[62]
+#define SWIGTYPE_p_gs_index_buffer swig_types[63]
+#define SWIGTYPE_p_gs_init_data swig_types[64]
+#define SWIGTYPE_p_gs_monitor_info swig_types[65]
+#define SWIGTYPE_p_gs_rect swig_types[66]
+#define SWIGTYPE_p_gs_sampler_info swig_types[67]
+#define SWIGTYPE_p_gs_sampler_state swig_types[68]
+#define SWIGTYPE_p_gs_shader swig_types[69]
+#define SWIGTYPE_p_gs_shader_param swig_types[70]
+#define SWIGTYPE_p_gs_shader_texture swig_types[71]
+#define SWIGTYPE_p_gs_stage_surface swig_types[72]
+#define SWIGTYPE_p_gs_swap_chain swig_types[73]
+#define SWIGTYPE_p_gs_texture swig_types[74]
+#define SWIGTYPE_p_gs_texture_render swig_types[75]
+#define SWIGTYPE_p_gs_timer swig_types[76]
+#define SWIGTYPE_p_gs_timer_range swig_types[77]
+#define SWIGTYPE_p_gs_tvertarray swig_types[78]
+#define SWIGTYPE_p_gs_vb_data swig_types[79]
+#define SWIGTYPE_p_gs_vertex_buffer swig_types[80]
+#define SWIGTYPE_p_gs_window swig_types[81]
+#define SWIGTYPE_p_gs_zstencil_buffer swig_types[82]
+#define SWIGTYPE_p_input_t swig_types[83]
+#define SWIGTYPE_p_int swig_types[84]
+#define SWIGTYPE_p_long_long swig_types[85]
+#define SWIGTYPE_p_lookup_t swig_types[86]
+#define SWIGTYPE_p_matrix3 swig_types[87]
+#define SWIGTYPE_p_matrix4 swig_types[88]
+#define SWIGTYPE_p_media_frames_per_second swig_types[89]
+#define SWIGTYPE_p_obs_audio_data swig_types[90]
+#define SWIGTYPE_p_obs_audio_info swig_types[91]
+#define SWIGTYPE_p_obs_audio_info2 swig_types[92]
+#define SWIGTYPE_p_obs_canvas swig_types[93]
+#define SWIGTYPE_p_obs_cmdline_args swig_types[94]
+#define SWIGTYPE_p_obs_context_data swig_types[95]
+#define SWIGTYPE_p_obs_data swig_types[96]
+#define SWIGTYPE_p_obs_data_array swig_types[97]
+#define SWIGTYPE_p_obs_data_item swig_types[98]
+#define SWIGTYPE_p_obs_display swig_types[99]
+#define SWIGTYPE_p_obs_encoder swig_types[100]
+#define SWIGTYPE_p_obs_encoder_group swig_types[101]
+#define SWIGTYPE_p_obs_encoder_roi swig_types[102]
+#define SWIGTYPE_p_obs_fader swig_types[103]
+#define SWIGTYPE_p_obs_frontend_canvas_list swig_types[104]
+#define SWIGTYPE_p_obs_hotkey swig_types[105]
+#define SWIGTYPE_p_obs_hotkey_binding swig_types[106]
+#define SWIGTYPE_p_obs_hotkey_registerer_type swig_types[107]
+#define SWIGTYPE_p_obs_key swig_types[108]
+#define SWIGTYPE_p_obs_key_combination swig_types[109]
+#define SWIGTYPE_p_obs_key_event swig_types[110]
+#define SWIGTYPE_p_obs_missing_file_cb swig_types[111]
+#define SWIGTYPE_p_obs_missing_files_t swig_types[112]
+#define SWIGTYPE_p_obs_module swig_types[113]
+#define SWIGTYPE_p_obs_module_metadata swig_types[114]
+#define SWIGTYPE_p_obs_mouse_event swig_types[115]
+#define SWIGTYPE_p_obs_output swig_types[116]
+#define SWIGTYPE_p_obs_properties swig_types[117]
+#define SWIGTYPE_p_obs_property swig_types[118]
+#define SWIGTYPE_p_obs_scene swig_types[119]
+#define SWIGTYPE_p_obs_scene_item swig_types[120]
+#define SWIGTYPE_p_obs_sceneitem_crop swig_types[121]
+#define SWIGTYPE_p_obs_sceneitem_order_info swig_types[122]
+#define SWIGTYPE_p_obs_service swig_types[123]
+#define SWIGTYPE_p_obs_source swig_types[124]
+#define SWIGTYPE_p_obs_source_audio swig_types[125]
+#define SWIGTYPE_p_obs_source_audio_mix swig_types[126]
+#define SWIGTYPE_p_obs_source_cea_708 swig_types[127]
+#define SWIGTYPE_p_obs_source_frame swig_types[128]
+#define SWIGTYPE_p_obs_source_frame2 swig_types[129]
+#define SWIGTYPE_p_obs_transform_info swig_types[130]
+#define SWIGTYPE_p_obs_video_info swig_types[131]
+#define SWIGTYPE_p_obs_view swig_types[132]
+#define SWIGTYPE_p_obs_volmeter swig_types[133]
+#define SWIGTYPE_p_obs_weak_canvas swig_types[134]
+#define SWIGTYPE_p_obs_weak_encoder swig_types[135]
+#define SWIGTYPE_p_obs_weak_object swig_types[136]
+#define SWIGTYPE_p_obs_weak_output swig_types[137]
+#define SWIGTYPE_p_obs_weak_service swig_types[138]
+#define SWIGTYPE_p_obs_weak_source swig_types[139]
+#define SWIGTYPE_p_os_cpu_usage_info swig_types[140]
+#define SWIGTYPE_p_os_dir swig_types[141]
+#define SWIGTYPE_p_os_dirent swig_types[142]
+#define SWIGTYPE_p_os_glob_info swig_types[143]
+#define SWIGTYPE_p_os_globent swig_types[144]
+#define SWIGTYPE_p_os_inhibit_info swig_types[145]
+#define SWIGTYPE_p_os_proc_memory_usage swig_types[146]
+#define SWIGTYPE_p_p_char swig_types[147]
+#define SWIGTYPE_p_p_config_data swig_types[148]
+#define SWIGTYPE_p_p_f_int_p_q_const__char_va_list_p_void__void swig_types[149]
+#define SWIGTYPE_p_p_graphics_subsystem swig_types[150]
+#define SWIGTYPE_p_p_gs_texture swig_types[151]
+#define SWIGTYPE_p_p_obs_data_array swig_types[152]
+#define SWIGTYPE_p_p_obs_data_item swig_types[153]
+#define SWIGTYPE_p_p_obs_module swig_types[154]
+#define SWIGTYPE_p_p_obs_property swig_types[155]
+#define SWIGTYPE_p_p_obs_scene_item swig_types[156]
+#define SWIGTYPE_p_p_obs_service_resolution swig_types[157]
+#define SWIGTYPE_p_p_os_glob_info swig_types[158]
+#define SWIGTYPE_p_p_unsigned_char swig_types[159]
+#define SWIGTYPE_p_p_void swig_types[160]
+#define SWIGTYPE_p_p_wchar_t swig_types[161]
+#define SWIGTYPE_p_plane swig_types[162]
+#define SWIGTYPE_p_proc_handler swig_types[163]
+#define SWIGTYPE_p_profiler_name_store_t swig_types[164]
+#define SWIGTYPE_p_quat swig_types[165]
+#define SWIGTYPE_p_short swig_types[166]
+#define SWIGTYPE_p_signal_handler swig_types[167]
+#define SWIGTYPE_p_signed_char swig_types[168]
+#define SWIGTYPE_p_size_t swig_types[169]
+#define SWIGTYPE_p_timespec swig_types[170]
+#define SWIGTYPE_p_unsigned_char swig_types[171]
+#define SWIGTYPE_p_unsigned_int swig_types[172]
+#define SWIGTYPE_p_unsigned_long_long swig_types[173]
+#define SWIGTYPE_p_unsigned_short swig_types[174]
+#define SWIGTYPE_p_vec2 swig_types[175]
+#define SWIGTYPE_p_vec3 swig_types[176]
+#define SWIGTYPE_p_vec4 swig_types[177]
+#define SWIGTYPE_p_video_scale_info swig_types[178]
+#define SWIGTYPE_p_video_t swig_types[179]
+#define SWIGTYPE_p_void swig_types[180]
+#define SWIGTYPE_p_wchar_t swig_types[181]
+static swig_type_info *swig_types[183];
+static swig_module_info swig_module = {swig_types, 182, 0, 0, 0, 0};
 #define SWIG_TypeQuery(name) SWIG_TypeQueryModule(&swig_module, &swig_module, name)
 #define SWIG_MangledTypeQuery(name) SWIG_MangledTypeQueryModule(&swig_module, &swig_module, name)
 
@@ -61219,6 +61221,1033 @@ fail:
 }
 
 
+SWIGINTERN PyObject *_wrap_obs_frontend_streaming_start(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_streaming_start", 0, 0, 0)) SWIG_fail;
+  obs_frontend_streaming_start();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_streaming_stop(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_streaming_stop", 0, 0, 0)) SWIG_fail;
+  obs_frontend_streaming_stop();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_streaming_active(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_streaming_active", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_streaming_active();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_start(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_recording_start", 0, 0, 0)) SWIG_fail;
+  obs_frontend_recording_start();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_stop(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_recording_stop", 0, 0, 0)) SWIG_fail;
+  obs_frontend_recording_stop();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_active(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_recording_active", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_recording_active();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_pause(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool arg1 ;
+  bool val1 ;
+  int ecode1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  ecode1 = SWIG_AsVal_bool(swig_obj[0], &val1);
+  if (!SWIG_IsOK(ecode1)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "obs_frontend_recording_pause" "', argument " "1"" of type '" "bool""'");
+  } 
+  arg1 = (bool)(val1);
+  obs_frontend_recording_pause(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_paused(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_recording_paused", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_recording_paused();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_split_file(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_recording_split_file", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_recording_split_file();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_recording_add_chapter(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *arg1 = 0 ;
+  int res1 ;
+  char *buf1 = 0 ;
+  int alloc1 = 0 ;
+  PyObject *swig_obj[1] ;
+  bool result;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_AsCharPtrAndSize(swig_obj[0], &buf1, NULL, &alloc1);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_recording_add_chapter" "', argument " "1"" of type '" "char const *""'");
+  }
+  arg1 = (char *)(buf1);
+  result = (bool)obs_frontend_recording_add_chapter((char const *)arg1);
+  resultobj = SWIG_From_bool((bool)(result));
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  return resultobj;
+fail:
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_replay_buffer_start(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_replay_buffer_start", 0, 0, 0)) SWIG_fail;
+  obs_frontend_replay_buffer_start();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_replay_buffer_save(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_replay_buffer_save", 0, 0, 0)) SWIG_fail;
+  obs_frontend_replay_buffer_save();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_replay_buffer_stop(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_replay_buffer_stop", 0, 0, 0)) SWIG_fail;
+  obs_frontend_replay_buffer_stop();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_replay_buffer_active(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_replay_buffer_active", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_replay_buffer_active();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_open_projector(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *arg1 = 0 ;
+  int arg2 ;
+  char *arg3 = 0 ;
+  char *arg4 = 0 ;
+  int res1 ;
+  char *buf1 = 0 ;
+  int alloc1 = 0 ;
+  int val2 ;
+  int ecode2 = 0 ;
+  int res3 ;
+  char *buf3 = 0 ;
+  int alloc3 = 0 ;
+  int res4 ;
+  char *buf4 = 0 ;
+  int alloc4 = 0 ;
+  PyObject *swig_obj[4] ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_open_projector", 4, 4, swig_obj)) SWIG_fail;
+  res1 = SWIG_AsCharPtrAndSize(swig_obj[0], &buf1, NULL, &alloc1);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_open_projector" "', argument " "1"" of type '" "char const *""'");
+  }
+  arg1 = (char *)(buf1);
+  ecode2 = SWIG_AsVal_int(swig_obj[1], &val2);
+  if (!SWIG_IsOK(ecode2)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode2), "in method '" "obs_frontend_open_projector" "', argument " "2"" of type '" "int""'");
+  } 
+  arg2 = (int)(val2);
+  res3 = SWIG_AsCharPtrAndSize(swig_obj[2], &buf3, NULL, &alloc3);
+  if (!SWIG_IsOK(res3)) {
+    SWIG_exception_fail(SWIG_ArgError(res3), "in method '" "obs_frontend_open_projector" "', argument " "3"" of type '" "char const *""'");
+  }
+  arg3 = (char *)(buf3);
+  res4 = SWIG_AsCharPtrAndSize(swig_obj[3], &buf4, NULL, &alloc4);
+  if (!SWIG_IsOK(res4)) {
+    SWIG_exception_fail(SWIG_ArgError(res4), "in method '" "obs_frontend_open_projector" "', argument " "4"" of type '" "char const *""'");
+  }
+  arg4 = (char *)(buf4);
+  obs_frontend_open_projector((char const *)arg1,arg2,(char const *)arg3,(char const *)arg4);
+  resultobj = SWIG_Py_Void();
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  if (alloc3 == SWIG_NEWOBJ) free((char*)buf3);
+  if (alloc4 == SWIG_NEWOBJ) free((char*)buf4);
+  return resultobj;
+fail:
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  if (alloc3 == SWIG_NEWOBJ) free((char*)buf3);
+  if (alloc4 == SWIG_NEWOBJ) free((char*)buf4);
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_save(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_save", 0, 0, 0)) SWIG_fail;
+  obs_frontend_save();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_defer_save_begin(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_defer_save_begin", 0, 0, 0)) SWIG_fail;
+  obs_frontend_defer_save_begin();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_defer_save_end(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_defer_save_end", 0, 0, 0)) SWIG_fail;
+  obs_frontend_defer_save_end();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_streaming_output(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_output_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_streaming_output", 0, 0, 0)) SWIG_fail;
+  result = (obs_output_t *)obs_frontend_get_streaming_output();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_output, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_recording_output(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_output_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_recording_output", 0, 0, 0)) SWIG_fail;
+  result = (obs_output_t *)obs_frontend_get_recording_output();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_output, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_replay_buffer_output(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_output_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_replay_buffer_output", 0, 0, 0)) SWIG_fail;
+  result = (obs_output_t *)obs_frontend_get_replay_buffer_output();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_output, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_profile_config(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  config_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_profile_config", 0, 0, 0)) SWIG_fail;
+  result = (config_t *)obs_frontend_get_profile_config();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_config_data, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_global_config(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  config_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_global_config", 0, 0, 0)) SWIG_fail;
+  result = (config_t *)obs_frontend_get_global_config();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_config_data, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_app_config(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  config_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_app_config", 0, 0, 0)) SWIG_fail;
+  result = (config_t *)obs_frontend_get_app_config();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_config_data, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_user_config(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  config_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_user_config", 0, 0, 0)) SWIG_fail;
+  result = (config_t *)obs_frontend_get_user_config();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_config_data, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_set_streaming_service(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_service_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_service, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_set_streaming_service" "', argument " "1"" of type '" "obs_service_t *""'"); 
+  }
+  arg1 = (obs_service_t *)(argp1);
+  obs_frontend_set_streaming_service(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_streaming_service(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_service_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_streaming_service", 0, 0, 0)) SWIG_fail;
+  result = (obs_service_t *)obs_frontend_get_streaming_service();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_service, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_save_streaming_service(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_save_streaming_service", 0, 0, 0)) SWIG_fail;
+  obs_frontend_save_streaming_service();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_preview_program_mode_active(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_preview_program_mode_active", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_preview_program_mode_active();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_set_preview_program_mode(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool arg1 ;
+  bool val1 ;
+  int ecode1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  ecode1 = SWIG_AsVal_bool(swig_obj[0], &val1);
+  if (!SWIG_IsOK(ecode1)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "obs_frontend_set_preview_program_mode" "', argument " "1"" of type '" "bool""'");
+  } 
+  arg1 = (bool)(val1);
+  obs_frontend_set_preview_program_mode(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_preview_program_trigger_transition(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_preview_program_trigger_transition", 0, 0, 0)) SWIG_fail;
+  obs_frontend_preview_program_trigger_transition();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_set_preview_enabled(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool arg1 ;
+  bool val1 ;
+  int ecode1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  ecode1 = SWIG_AsVal_bool(swig_obj[0], &val1);
+  if (!SWIG_IsOK(ecode1)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode1), "in method '" "obs_frontend_set_preview_enabled" "', argument " "1"" of type '" "bool""'");
+  } 
+  arg1 = (bool)(val1);
+  obs_frontend_set_preview_enabled(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_preview_enabled(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_preview_enabled", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_preview_enabled();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_current_preview_scene(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_source_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_current_preview_scene", 0, 0, 0)) SWIG_fail;
+  result = (obs_source_t *)obs_frontend_get_current_preview_scene();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_source, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_set_current_preview_scene(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_source_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_source, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_set_current_preview_scene" "', argument " "1"" of type '" "obs_source_t *""'"); 
+  }
+  arg1 = (obs_source_t *)(argp1);
+  obs_frontend_set_current_preview_scene(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_take_screenshot(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_take_screenshot", 0, 0, 0)) SWIG_fail;
+  obs_frontend_take_screenshot();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_take_source_screenshot(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_source_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_source, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_take_source_screenshot" "', argument " "1"" of type '" "obs_source_t *""'"); 
+  }
+  arg1 = (obs_source_t *)(argp1);
+  obs_frontend_take_source_screenshot(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_virtualcam_output(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_output_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_virtualcam_output", 0, 0, 0)) SWIG_fail;
+  result = (obs_output_t *)obs_frontend_get_virtualcam_output();
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_output, 0 |  0 );
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_start_virtualcam(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_start_virtualcam", 0, 0, 0)) SWIG_fail;
+  obs_frontend_start_virtualcam();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_stop_virtualcam(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_stop_virtualcam", 0, 0, 0)) SWIG_fail;
+  obs_frontend_stop_virtualcam();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_virtualcam_active(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_virtualcam_active", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_virtualcam_active();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_reset_video(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_reset_video", 0, 0, 0)) SWIG_fail;
+  obs_frontend_reset_video();
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_open_source_properties(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_source_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_source, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_open_source_properties" "', argument " "1"" of type '" "obs_source_t *""'"); 
+  }
+  arg1 = (obs_source_t *)(argp1);
+  obs_frontend_open_source_properties(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_open_source_filters(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_source_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_source, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_open_source_filters" "', argument " "1"" of type '" "obs_source_t *""'"); 
+  }
+  arg1 = (obs_source_t *)(argp1);
+  obs_frontend_open_source_filters(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_open_source_interaction(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_source_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_source, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_open_source_interaction" "', argument " "1"" of type '" "obs_source_t *""'"); 
+  }
+  arg1 = (obs_source_t *)(argp1);
+  obs_frontend_open_source_interaction(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_open_sceneitem_edit_transform(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_sceneitem_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_scene_item, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_open_sceneitem_edit_transform" "', argument " "1"" of type '" "obs_sceneitem_t *""'"); 
+  }
+  arg1 = (obs_sceneitem_t *)(argp1);
+  obs_frontend_open_sceneitem_edit_transform(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_current_record_output_path(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_current_record_output_path", 0, 0, 0)) SWIG_fail;
+  result = (char *)obs_frontend_get_current_record_output_path();
+  resultobj = SWIG_FromCharPtr((const char *)result);
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_locale_string(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *arg1 = 0 ;
+  int res1 ;
+  char *buf1 = 0 ;
+  int alloc1 = 0 ;
+  PyObject *swig_obj[1] ;
+  char *result = 0 ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_AsCharPtrAndSize(swig_obj[0], &buf1, NULL, &alloc1);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_get_locale_string" "', argument " "1"" of type '" "char const *""'");
+  }
+  arg1 = (char *)(buf1);
+  result = (char *)obs_frontend_get_locale_string((char const *)arg1);
+  resultobj = SWIG_FromCharPtr((const char *)result);
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  return resultobj;
+fail:
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_is_theme_dark(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  bool result;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_is_theme_dark", 0, 0, 0)) SWIG_fail;
+  result = (bool)obs_frontend_is_theme_dark();
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_last_recording(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_last_recording", 0, 0, 0)) SWIG_fail;
+  result = (char *)obs_frontend_get_last_recording();
+  resultobj = SWIG_FromCharPtr((const char *)result);
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_last_screenshot(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_last_screenshot", 0, 0, 0)) SWIG_fail;
+  result = (char *)obs_frontend_get_last_screenshot();
+  resultobj = SWIG_FromCharPtr((const char *)result);
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_last_replay(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_get_last_replay", 0, 0, 0)) SWIG_fail;
+  result = (char *)obs_frontend_get_last_replay();
+  resultobj = SWIG_FromCharPtr((const char *)result);
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_add_undo_redo_action(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *arg1 = 0 ;
+  undo_redo_cb arg2 = (undo_redo_cb)0 ;
+  undo_redo_cb arg3 = (undo_redo_cb)0 ;
+  char *arg4 = 0 ;
+  char *arg5 = 0 ;
+  bool arg6 ;
+  int res1 ;
+  char *buf1 = 0 ;
+  int alloc1 = 0 ;
+  int res4 ;
+  char *buf4 = 0 ;
+  int alloc4 = 0 ;
+  int res5 ;
+  char *buf5 = 0 ;
+  int alloc5 = 0 ;
+  bool val6 ;
+  int ecode6 = 0 ;
+  PyObject *swig_obj[6] ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_add_undo_redo_action", 6, 6, swig_obj)) SWIG_fail;
+  res1 = SWIG_AsCharPtrAndSize(swig_obj[0], &buf1, NULL, &alloc1);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_add_undo_redo_action" "', argument " "1"" of type '" "char const *""'");
+  }
+  arg1 = (char *)(buf1);
+  {
+    int res = SWIG_ConvertFunctionPtr(swig_obj[1], (void**)(&arg2), SWIGTYPE_p_f_p_q_const__char__void);
+    if (!SWIG_IsOK(res)) {
+      SWIG_exception_fail(SWIG_ArgError(res), "in method '" "obs_frontend_add_undo_redo_action" "', argument " "2"" of type '" "undo_redo_cb const""'"); 
+    }
+  }
+  {
+    int res = SWIG_ConvertFunctionPtr(swig_obj[2], (void**)(&arg3), SWIGTYPE_p_f_p_q_const__char__void);
+    if (!SWIG_IsOK(res)) {
+      SWIG_exception_fail(SWIG_ArgError(res), "in method '" "obs_frontend_add_undo_redo_action" "', argument " "3"" of type '" "undo_redo_cb const""'"); 
+    }
+  }
+  res4 = SWIG_AsCharPtrAndSize(swig_obj[3], &buf4, NULL, &alloc4);
+  if (!SWIG_IsOK(res4)) {
+    SWIG_exception_fail(SWIG_ArgError(res4), "in method '" "obs_frontend_add_undo_redo_action" "', argument " "4"" of type '" "char const *""'");
+  }
+  arg4 = (char *)(buf4);
+  res5 = SWIG_AsCharPtrAndSize(swig_obj[4], &buf5, NULL, &alloc5);
+  if (!SWIG_IsOK(res5)) {
+    SWIG_exception_fail(SWIG_ArgError(res5), "in method '" "obs_frontend_add_undo_redo_action" "', argument " "5"" of type '" "char const *""'");
+  }
+  arg5 = (char *)(buf5);
+  ecode6 = SWIG_AsVal_bool(swig_obj[5], &val6);
+  if (!SWIG_IsOK(ecode6)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode6), "in method '" "obs_frontend_add_undo_redo_action" "', argument " "6"" of type '" "bool""'");
+  } 
+  arg6 = (bool)(val6);
+  obs_frontend_add_undo_redo_action((char const *)arg1,arg2,arg3,(char const *)arg4,(char const *)arg5,arg6);
+  resultobj = SWIG_Py_Void();
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  if (alloc4 == SWIG_NEWOBJ) free((char*)buf4);
+  if (alloc5 == SWIG_NEWOBJ) free((char*)buf5);
+  return resultobj;
+fail:
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  if (alloc4 == SWIG_NEWOBJ) free((char*)buf4);
+  if (alloc5 == SWIG_NEWOBJ) free((char*)buf5);
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_get_canvases(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  struct obs_frontend_canvas_list *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_frontend_canvas_list, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_get_canvases" "', argument " "1"" of type '" "struct obs_frontend_canvas_list *""'"); 
+  }
+  arg1 = (struct obs_frontend_canvas_list *)(argp1);
+  obs_frontend_get_canvases(arg1);
+  resultobj = SWIG_Py_Void();
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_add_canvas(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  char *arg1 = 0 ;
+  struct obs_video_info *arg2 = 0 ;
+  int arg3 ;
+  int res1 ;
+  char *buf1 = 0 ;
+  int alloc1 = 0 ;
+  void *argp2 = 0 ;
+  int res2 = 0 ;
+  int val3 ;
+  int ecode3 = 0 ;
+  PyObject *swig_obj[3] ;
+  obs_canvas_t *result = 0 ;
+  
+  (void)self;
+  if (!SWIG_Python_UnpackTuple(args, "obs_frontend_add_canvas", 3, 3, swig_obj)) SWIG_fail;
+  res1 = SWIG_AsCharPtrAndSize(swig_obj[0], &buf1, NULL, &alloc1);
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_add_canvas" "', argument " "1"" of type '" "char const *""'");
+  }
+  arg1 = (char *)(buf1);
+  res2 = SWIG_ConvertPtr(swig_obj[1], &argp2,SWIGTYPE_p_obs_video_info, 0 |  0 );
+  if (!SWIG_IsOK(res2)) {
+    SWIG_exception_fail(SWIG_ArgError(res2), "in method '" "obs_frontend_add_canvas" "', argument " "2"" of type '" "struct obs_video_info *""'"); 
+  }
+  arg2 = (struct obs_video_info *)(argp2);
+  ecode3 = SWIG_AsVal_int(swig_obj[2], &val3);
+  if (!SWIG_IsOK(ecode3)) {
+    SWIG_exception_fail(SWIG_ArgError(ecode3), "in method '" "obs_frontend_add_canvas" "', argument " "3"" of type '" "int""'");
+  } 
+  arg3 = (int)(val3);
+  result = (obs_canvas_t *)obs_frontend_add_canvas((char const *)arg1,arg2,arg3);
+  resultobj = SWIG_NewPointerObj(SWIG_as_voidptr(result), SWIGTYPE_p_obs_canvas, 0 |  0 );
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  return resultobj;
+fail:
+  if (alloc1 == SWIG_NEWOBJ) free((char*)buf1);
+  return NULL;
+}
+
+
+SWIGINTERN PyObject *_wrap_obs_frontend_remove_canvas(PyObject *self, PyObject *args) {
+  PyObject *resultobj = 0;
+  obs_canvas_t *arg1 = 0 ;
+  void *argp1 = 0 ;
+  int res1 = 0 ;
+  PyObject *swig_obj[1] ;
+  bool result;
+  
+  (void)self;
+  if (!args) SWIG_fail;
+  swig_obj[0] = args;
+  res1 = SWIG_ConvertPtr(swig_obj[0], &argp1,SWIGTYPE_p_obs_canvas, 0 |  0 );
+  if (!SWIG_IsOK(res1)) {
+    SWIG_exception_fail(SWIG_ArgError(res1), "in method '" "obs_frontend_remove_canvas" "', argument " "1"" of type '" "obs_canvas_t *""'"); 
+  }
+  arg1 = (obs_canvas_t *)(argp1);
+  result = (bool)obs_frontend_remove_canvas(arg1);
+  resultobj = SWIG_From_bool((bool)(result));
+  return resultobj;
+fail:
+  return NULL;
+}
+
+
 static PyMethodDef SwigMethods[] = {
 	 { "blog", _wrap_blog, METH_VARARGS, "\n"
 		"blog(log_level, message)\n"
@@ -75661,6 +76690,191 @@ static PyMethodDef SwigMethods[] = {
 		"name: char const *\n"
 		"\n"
 		""},
+	 { "obs_frontend_streaming_start", _wrap_obs_frontend_streaming_start, METH_NOARGS, "obs_frontend_streaming_start()"},
+	 { "obs_frontend_streaming_stop", _wrap_obs_frontend_streaming_stop, METH_NOARGS, "obs_frontend_streaming_stop()"},
+	 { "obs_frontend_streaming_active", _wrap_obs_frontend_streaming_active, METH_NOARGS, "obs_frontend_streaming_active() -> bool"},
+	 { "obs_frontend_recording_start", _wrap_obs_frontend_recording_start, METH_NOARGS, "obs_frontend_recording_start()"},
+	 { "obs_frontend_recording_stop", _wrap_obs_frontend_recording_stop, METH_NOARGS, "obs_frontend_recording_stop()"},
+	 { "obs_frontend_recording_active", _wrap_obs_frontend_recording_active, METH_NOARGS, "obs_frontend_recording_active() -> bool"},
+	 { "obs_frontend_recording_pause", _wrap_obs_frontend_recording_pause, METH_O, "\n"
+		"obs_frontend_recording_pause(pause)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"pause: bool\n"
+		"\n"
+		""},
+	 { "obs_frontend_recording_paused", _wrap_obs_frontend_recording_paused, METH_NOARGS, "obs_frontend_recording_paused() -> bool"},
+	 { "obs_frontend_recording_split_file", _wrap_obs_frontend_recording_split_file, METH_NOARGS, "obs_frontend_recording_split_file() -> bool"},
+	 { "obs_frontend_recording_add_chapter", _wrap_obs_frontend_recording_add_chapter, METH_O, "\n"
+		"obs_frontend_recording_add_chapter(name) -> bool\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"name: char const *\n"
+		"\n"
+		""},
+	 { "obs_frontend_replay_buffer_start", _wrap_obs_frontend_replay_buffer_start, METH_NOARGS, "obs_frontend_replay_buffer_start()"},
+	 { "obs_frontend_replay_buffer_save", _wrap_obs_frontend_replay_buffer_save, METH_NOARGS, "obs_frontend_replay_buffer_save()"},
+	 { "obs_frontend_replay_buffer_stop", _wrap_obs_frontend_replay_buffer_stop, METH_NOARGS, "obs_frontend_replay_buffer_stop()"},
+	 { "obs_frontend_replay_buffer_active", _wrap_obs_frontend_replay_buffer_active, METH_NOARGS, "obs_frontend_replay_buffer_active() -> bool"},
+	 { "obs_frontend_open_projector", _wrap_obs_frontend_open_projector, METH_VARARGS, "\n"
+		"obs_frontend_open_projector(type, monitor, geometry, name)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"type: char const *\n"
+		"monitor: int\n"
+		"geometry: char const *\n"
+		"name: char const *\n"
+		"\n"
+		""},
+	 { "obs_frontend_save", _wrap_obs_frontend_save, METH_NOARGS, "obs_frontend_save()"},
+	 { "obs_frontend_defer_save_begin", _wrap_obs_frontend_defer_save_begin, METH_NOARGS, "obs_frontend_defer_save_begin()"},
+	 { "obs_frontend_defer_save_end", _wrap_obs_frontend_defer_save_end, METH_NOARGS, "obs_frontend_defer_save_end()"},
+	 { "obs_frontend_get_streaming_output", _wrap_obs_frontend_get_streaming_output, METH_NOARGS, "obs_frontend_get_streaming_output() -> obs_output_t *"},
+	 { "obs_frontend_get_recording_output", _wrap_obs_frontend_get_recording_output, METH_NOARGS, "obs_frontend_get_recording_output() -> obs_output_t *"},
+	 { "obs_frontend_get_replay_buffer_output", _wrap_obs_frontend_get_replay_buffer_output, METH_NOARGS, "obs_frontend_get_replay_buffer_output() -> obs_output_t *"},
+	 { "obs_frontend_get_profile_config", _wrap_obs_frontend_get_profile_config, METH_NOARGS, "obs_frontend_get_profile_config() -> config_t *"},
+	 { "obs_frontend_get_global_config", _wrap_obs_frontend_get_global_config, METH_NOARGS, "obs_frontend_get_global_config() -> config_t *"},
+	 { "obs_frontend_get_app_config", _wrap_obs_frontend_get_app_config, METH_NOARGS, "obs_frontend_get_app_config() -> config_t *"},
+	 { "obs_frontend_get_user_config", _wrap_obs_frontend_get_user_config, METH_NOARGS, "obs_frontend_get_user_config() -> config_t *"},
+	 { "obs_frontend_set_streaming_service", _wrap_obs_frontend_set_streaming_service, METH_O, "\n"
+		"obs_frontend_set_streaming_service(service)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"service: obs_service_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_get_streaming_service", _wrap_obs_frontend_get_streaming_service, METH_NOARGS, "obs_frontend_get_streaming_service() -> obs_service_t *"},
+	 { "obs_frontend_save_streaming_service", _wrap_obs_frontend_save_streaming_service, METH_NOARGS, "obs_frontend_save_streaming_service()"},
+	 { "obs_frontend_preview_program_mode_active", _wrap_obs_frontend_preview_program_mode_active, METH_NOARGS, "obs_frontend_preview_program_mode_active() -> bool"},
+	 { "obs_frontend_set_preview_program_mode", _wrap_obs_frontend_set_preview_program_mode, METH_O, "\n"
+		"obs_frontend_set_preview_program_mode(enable)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"enable: bool\n"
+		"\n"
+		""},
+	 { "obs_frontend_preview_program_trigger_transition", _wrap_obs_frontend_preview_program_trigger_transition, METH_NOARGS, "obs_frontend_preview_program_trigger_transition()"},
+	 { "obs_frontend_set_preview_enabled", _wrap_obs_frontend_set_preview_enabled, METH_O, "\n"
+		"obs_frontend_set_preview_enabled(enable)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"enable: bool\n"
+		"\n"
+		""},
+	 { "obs_frontend_preview_enabled", _wrap_obs_frontend_preview_enabled, METH_NOARGS, "obs_frontend_preview_enabled() -> bool"},
+	 { "obs_frontend_get_current_preview_scene", _wrap_obs_frontend_get_current_preview_scene, METH_NOARGS, "obs_frontend_get_current_preview_scene() -> obs_source_t *"},
+	 { "obs_frontend_set_current_preview_scene", _wrap_obs_frontend_set_current_preview_scene, METH_O, "\n"
+		"obs_frontend_set_current_preview_scene(scene)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"scene: obs_source_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_take_screenshot", _wrap_obs_frontend_take_screenshot, METH_NOARGS, "obs_frontend_take_screenshot()"},
+	 { "obs_frontend_take_source_screenshot", _wrap_obs_frontend_take_source_screenshot, METH_O, "\n"
+		"obs_frontend_take_source_screenshot(source)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"source: obs_source_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_get_virtualcam_output", _wrap_obs_frontend_get_virtualcam_output, METH_NOARGS, "obs_frontend_get_virtualcam_output() -> obs_output_t *"},
+	 { "obs_frontend_start_virtualcam", _wrap_obs_frontend_start_virtualcam, METH_NOARGS, "obs_frontend_start_virtualcam()"},
+	 { "obs_frontend_stop_virtualcam", _wrap_obs_frontend_stop_virtualcam, METH_NOARGS, "obs_frontend_stop_virtualcam()"},
+	 { "obs_frontend_virtualcam_active", _wrap_obs_frontend_virtualcam_active, METH_NOARGS, "obs_frontend_virtualcam_active() -> bool"},
+	 { "obs_frontend_reset_video", _wrap_obs_frontend_reset_video, METH_NOARGS, "obs_frontend_reset_video()"},
+	 { "obs_frontend_open_source_properties", _wrap_obs_frontend_open_source_properties, METH_O, "\n"
+		"obs_frontend_open_source_properties(source)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"source: obs_source_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_open_source_filters", _wrap_obs_frontend_open_source_filters, METH_O, "\n"
+		"obs_frontend_open_source_filters(source)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"source: obs_source_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_open_source_interaction", _wrap_obs_frontend_open_source_interaction, METH_O, "\n"
+		"obs_frontend_open_source_interaction(source)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"source: obs_source_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_open_sceneitem_edit_transform", _wrap_obs_frontend_open_sceneitem_edit_transform, METH_O, "\n"
+		"obs_frontend_open_sceneitem_edit_transform(item)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"item: obs_sceneitem_t *\n"
+		"\n"
+		""},
+	 { "obs_frontend_get_current_record_output_path", _wrap_obs_frontend_get_current_record_output_path, METH_NOARGS, "obs_frontend_get_current_record_output_path() -> char *"},
+	 { "obs_frontend_get_locale_string", _wrap_obs_frontend_get_locale_string, METH_O, "\n"
+		"obs_frontend_get_locale_string(string) -> char const *\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"string: char const *\n"
+		"\n"
+		""},
+	 { "obs_frontend_is_theme_dark", _wrap_obs_frontend_is_theme_dark, METH_NOARGS, "obs_frontend_is_theme_dark() -> bool"},
+	 { "obs_frontend_get_last_recording", _wrap_obs_frontend_get_last_recording, METH_NOARGS, "obs_frontend_get_last_recording() -> char *"},
+	 { "obs_frontend_get_last_screenshot", _wrap_obs_frontend_get_last_screenshot, METH_NOARGS, "obs_frontend_get_last_screenshot() -> char *"},
+	 { "obs_frontend_get_last_replay", _wrap_obs_frontend_get_last_replay, METH_NOARGS, "obs_frontend_get_last_replay() -> char *"},
+	 { "obs_frontend_add_undo_redo_action", _wrap_obs_frontend_add_undo_redo_action, METH_VARARGS, "\n"
+		"obs_frontend_add_undo_redo_action(name, undo, redo, undo_data, redo_data, repeatable)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"name: char const *\n"
+		"undo: undo_redo_cb const\n"
+		"redo: undo_redo_cb const\n"
+		"undo_data: char const *\n"
+		"redo_data: char const *\n"
+		"repeatable: bool\n"
+		"\n"
+		""},
+	 { "obs_frontend_get_canvases", _wrap_obs_frontend_get_canvases, METH_O, "\n"
+		"obs_frontend_get_canvases(canvas_list)\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"canvas_list: struct obs_frontend_canvas_list *\n"
+		"\n"
+		""},
+	 { "obs_frontend_add_canvas", _wrap_obs_frontend_add_canvas, METH_VARARGS, "\n"
+		"obs_frontend_add_canvas(name, ovi, flags) -> obs_canvas_t *\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"name: char const *\n"
+		"ovi: struct obs_video_info *\n"
+		"flags: int\n"
+		"\n"
+		""},
+	 { "obs_frontend_remove_canvas", _wrap_obs_frontend_remove_canvas, METH_O, "\n"
+		"obs_frontend_remove_canvas(canvas) -> bool\n"
+		"\n"
+		"Parameters\n"
+		"----------\n"
+		"canvas: obs_canvas_t *\n"
+		"\n"
+		""},
 	 { NULL, NULL, 0, NULL }
 };
 
@@ -75684,6 +76898,7 @@ static swig_type_info _swigt__p_dstr = {"_p_dstr", "struct dstr *", 0, 0, (void*
 static swig_type_info _swigt__p_encoder_packet = {"_p_encoder_packet", "struct encoder_packet *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_f_int_p_q_const__char_va_list_p_void__void = {"_p_f_int_p_q_const__char_va_list_p_void__void", "log_handler_t|void (*)(int,char const *,va_list,void *)", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_f_p_f_p_void__void_p_void_bool__void = {"_p_f_p_f_p_void__void_p_void_bool__void", "obs_task_handler_t|void (*)(void (*)(void *),void *,bool)", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_f_p_q_const__char__void = {"_p_f_p_q_const__char__void", "undo_redo_cb|void (*)(char const *)", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_f_p_struct_obs_data_p_void__void = {"_p_f_p_struct_obs_data_p_void__void", "void (*)(obs_data_t *,void *)|void (*)(struct obs_data *,void *)", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void = {"_p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void", "void (*)(obs_output_t *,struct encoder_packet *,struct encoder_packet_time *,void *)|void (*)(struct obs_output *,struct encoder_packet *,struct encoder_packet_time *,void *)", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool = {"_p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool", "obs_property_clicked_t|bool (*)(struct obs_properties *,struct obs_property *,void *)", 0, 0, (void*)0, 0};
@@ -75770,6 +76985,7 @@ static swig_type_info _swigt__p_obs_encoder = {"_p_obs_encoder", "obs_encoder_t 
 static swig_type_info _swigt__p_obs_encoder_group = {"_p_obs_encoder_group", "obs_encoder_group_t *|struct obs_encoder_group *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_obs_encoder_roi = {"_p_obs_encoder_roi", "struct obs_encoder_roi *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_obs_fader = {"_p_obs_fader", "obs_fader_t *|struct obs_fader *", 0, 0, (void*)0, 0};
+static swig_type_info _swigt__p_obs_frontend_canvas_list = {"_p_obs_frontend_canvas_list", "struct obs_frontend_canvas_list *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_obs_hotkey = {"_p_obs_hotkey", "obs_hotkey_t *|struct obs_hotkey *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_obs_hotkey_binding = {"_p_obs_hotkey_binding", "obs_hotkey_binding_t *|struct obs_hotkey_binding *", 0, 0, (void*)0, 0};
 static swig_type_info _swigt__p_obs_hotkey_registerer_type = {"_p_obs_hotkey_registerer_type", "obs_hotkey_registerer_t *|enum obs_hotkey_registerer_type *", 0, 0, (void*)0, 0};
@@ -75866,6 +77082,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_encoder_packet,
   &_swigt__p_f_int_p_q_const__char_va_list_p_void__void,
   &_swigt__p_f_p_f_p_void__void_p_void_bool__void,
+  &_swigt__p_f_p_q_const__char__void,
   &_swigt__p_f_p_struct_obs_data_p_void__void,
   &_swigt__p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void,
   &_swigt__p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool,
@@ -75952,6 +77169,7 @@ static swig_type_info *swig_type_initial[] = {
   &_swigt__p_obs_encoder_group,
   &_swigt__p_obs_encoder_roi,
   &_swigt__p_obs_fader,
+  &_swigt__p_obs_frontend_canvas_list,
   &_swigt__p_obs_hotkey,
   &_swigt__p_obs_hotkey_binding,
   &_swigt__p_obs_hotkey_registerer_type,
@@ -76048,6 +77266,7 @@ static swig_cast_info _swigc__p_dstr[] = {  {&_swigt__p_dstr, 0, 0, 0},{0, 0, 0,
 static swig_cast_info _swigc__p_encoder_packet[] = {  {&_swigt__p_encoder_packet, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_f_int_p_q_const__char_va_list_p_void__void[] = {  {&_swigt__p_f_int_p_q_const__char_va_list_p_void__void, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_f_p_f_p_void__void_p_void_bool__void[] = {  {&_swigt__p_f_p_f_p_void__void_p_void_bool__void, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_f_p_q_const__char__void[] = {  {&_swigt__p_f_p_q_const__char__void, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_f_p_struct_obs_data_p_void__void[] = {  {&_swigt__p_f_p_struct_obs_data_p_void__void, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void[] = {  {&_swigt__p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool[] = {  {&_swigt__p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool, 0, 0, 0},{0, 0, 0, 0}};
@@ -76134,6 +77353,7 @@ static swig_cast_info _swigc__p_obs_encoder[] = {  {&_swigt__p_obs_encoder, 0, 0
 static swig_cast_info _swigc__p_obs_encoder_group[] = {  {&_swigt__p_obs_encoder_group, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_obs_encoder_roi[] = {  {&_swigt__p_obs_encoder_roi, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_obs_fader[] = {  {&_swigt__p_obs_fader, 0, 0, 0},{0, 0, 0, 0}};
+static swig_cast_info _swigc__p_obs_frontend_canvas_list[] = {  {&_swigt__p_obs_frontend_canvas_list, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_obs_hotkey[] = {  {&_swigt__p_obs_hotkey, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_obs_hotkey_binding[] = {  {&_swigt__p_obs_hotkey_binding, 0, 0, 0},{0, 0, 0, 0}};
 static swig_cast_info _swigc__p_obs_hotkey_registerer_type[] = {  {&_swigt__p_obs_hotkey_registerer_type, 0, 0, 0},{0, 0, 0, 0}};
@@ -76230,6 +77450,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_encoder_packet,
   _swigc__p_f_int_p_q_const__char_va_list_p_void__void,
   _swigc__p_f_p_f_p_void__void_p_void_bool__void,
+  _swigc__p_f_p_q_const__char__void,
   _swigc__p_f_p_struct_obs_data_p_void__void,
   _swigc__p_f_p_struct_obs_output_p_struct_encoder_packet_p_struct_encoder_packet_time_p_void__void,
   _swigc__p_f_p_struct_obs_properties_p_struct_obs_property_p_void__bool,
@@ -76316,6 +77537,7 @@ static swig_cast_info *swig_cast_initial[] = {
   _swigc__p_obs_encoder_group,
   _swigc__p_obs_encoder_roi,
   _swigc__p_obs_fader,
+  _swigc__p_obs_frontend_canvas_list,
   _swigc__p_obs_hotkey,
   _swigc__p_obs_hotkey_binding,
   _swigc__p_obs_hotkey_registerer_type,
@@ -77417,7 +78639,7 @@ SWIGINTERN int SWIG_mod_exec(PyObject *m) {
   SWIG_Python_SetConstant(d, "CALL_PARAM_OUT",SWIG_From_int((int)((1 << 1))));
   SWIG_Python_SetConstant(d, "S__LINE__",SWIG_FromCharPtr("33"));
   SWIG_Python_SetConstant(d, "INT_CUR_LINE",SWIG_From_int((int)(35)));
-  SWIG_Python_SetConstant(d, "FILE_LINE",SWIG_FromCharPtr("S:\\obs-studio-32.0.4\\libobs\\util\\base.h (36): "));
+  SWIG_Python_SetConstant(d, "FILE_LINE",SWIG_FromCharPtr("S:\\third_party\\obs\\libobs\\util\\base.h (36): "));
   SWIG_Python_SetConstant(d, "LOG_ERROR",SWIG_From_int((int)(LOG_ERROR)));
   SWIG_Python_SetConstant(d, "LOG_WARNING",SWIG_From_int((int)(LOG_WARNING)));
   SWIG_Python_SetConstant(d, "LOG_INFO",SWIG_From_int((int)(LOG_INFO)));
@@ -77432,6 +78654,49 @@ SWIGINTERN int SWIG_mod_exec(PyObject *m) {
   SWIG_Python_SetConstant(d, "CONFIG_ERROR",SWIG_From_int((int)(-2)));
   SWIG_Python_SetConstant(d, "CONFIG_OPEN_EXISTING",SWIG_From_int((int)(CONFIG_OPEN_EXISTING)));
   SWIG_Python_SetConstant(d, "CONFIG_OPEN_ALWAYS",SWIG_From_int((int)(CONFIG_OPEN_ALWAYS)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_STREAMING_STARTING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_STREAMING_STARTING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_STREAMING_STARTED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_STREAMING_STARTED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_STREAMING_STOPPING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_STREAMING_STOPPING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_STREAMING_STOPPED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_STREAMING_STOPPED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_RECORDING_STARTING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_RECORDING_STARTING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_RECORDING_STARTED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_RECORDING_STARTED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_RECORDING_STOPPING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_RECORDING_STOPPING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_RECORDING_STOPPED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_RECORDING_STOPPED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_LIST_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_LIST_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_TRANSITION_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_TRANSITION_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_TRANSITION_STOPPED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_TRANSITION_STOPPED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_TRANSITION_LIST_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_TRANSITION_LIST_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_COLLECTION_LIST_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_COLLECTION_LIST_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_PROFILE_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_PROFILE_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_PROFILE_LIST_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_PROFILE_LIST_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_EXIT",SWIG_From_int((int)(OBS_FRONTEND_EVENT_EXIT)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STARTED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_REPLAY_BUFFER_STOPPED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_STUDIO_MODE_ENABLED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_STUDIO_MODE_ENABLED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_STUDIO_MODE_DISABLED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_STUDIO_MODE_DISABLED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_PREVIEW_SCENE_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_PREVIEW_SCENE_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_COLLECTION_CLEANUP",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_COLLECTION_CLEANUP)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_FINISHED_LOADING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_FINISHED_LOADING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_RECORDING_PAUSED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_RECORDING_PAUSED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_RECORDING_UNPAUSED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_RECORDING_UNPAUSED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_TRANSITION_DURATION_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_TRANSITION_DURATION_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_REPLAY_BUFFER_SAVED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_VIRTUALCAM_STARTED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_VIRTUALCAM_STARTED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_VIRTUALCAM_STOPPED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_VIRTUALCAM_STOPPED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_TBAR_VALUE_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_TBAR_VALUE_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_COLLECTION_CHANGING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_PROFILE_CHANGING",SWIG_From_int((int)(OBS_FRONTEND_EVENT_PROFILE_CHANGING)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCRIPTING_SHUTDOWN",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCRIPTING_SHUTDOWN)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_PROFILE_RENAMED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_PROFILE_RENAMED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCENE_COLLECTION_RENAMED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCENE_COLLECTION_RENAMED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_THEME_CHANGED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_THEME_CHANGED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_SCREENSHOT_TAKEN",SWIG_From_int((int)(OBS_FRONTEND_EVENT_SCREENSHOT_TAKEN)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_CANVAS_ADDED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_CANVAS_ADDED)));
+  SWIG_Python_SetConstant(d, "OBS_FRONTEND_EVENT_CANVAS_REMOVED",SWIG_From_int((int)(OBS_FRONTEND_EVENT_CANVAS_REMOVED)));
   
   /* Initialize threading */
   SWIG_PYTHON_INITIALIZE_THREADS;

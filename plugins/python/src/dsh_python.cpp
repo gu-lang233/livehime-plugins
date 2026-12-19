@@ -20,6 +20,7 @@
 #include <obs-scripting.h>
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <cstdio>
 #include <cstring>
@@ -45,6 +46,8 @@ static std::wstring g_loaded_python_home;
 static bool g_python_ready = false;
 static bool g_scripting_loaded = false;
 static bool g_python_init_failed = false;
+static std::atomic<int> g_active_scripts{0};
+static HMODULE g_frontend_api_module = nullptr;
 static std::mutex g_python_mutex;
 static std::string g_last_script_error;
 
@@ -362,6 +365,7 @@ static void UnloadScript(DshPythonSource *s)
 	if (s->script) {
 		obs_script_destroy(s->script);
 		s->script = nullptr;
+		g_active_scripts.fetch_sub(1, std::memory_order_acq_rel);
 	}
 }
 
@@ -452,6 +456,7 @@ static bool LoadScript(DshPythonSource *s, bool reload)
 	}
 
 	s->script = script;
+	g_active_scripts.fetch_add(1, std::memory_order_acq_rel);
 	SyncScriptDefaults(s);
 	if (!obs_script_loaded(s->script)) {
 		SetStatus(s, "加载失败：脚本在更新设置时出错" + LastErrorSuffix(), OBS_TEXT_INFO_ERROR);
@@ -611,12 +616,54 @@ static obs_properties_t *dsh_py_properties(void *data)
 	return props;
 }
 
+/*
+ * _obspython.pyd links against livehime's obs-frontend-api.dll to expose the
+ * frontend bindings. livehime does not initialize that DLL's callbacks
+ * pointer; dsh_frontend_compat.cpp supplies a small, verified subset for
+ * scripts. livehime.exe already has the DLL loaded; minimal hosts such as
+ * props_host and the manager's embedded property preview only load obs.dll.
+ * Preload the frontend DLL from the directory that supplied obs.dll before
+ * Python imports _obspython.
+ */
+static void EnsureFrontendApiLoaded(void)
+{
+	if (GetModuleHandleW(L"obs-frontend-api.dll"))
+		return;
+
+	HMODULE obs = GetModuleHandleW(L"obs.dll");
+	if (!obs)
+		return;
+
+	wchar_t path[1024];
+	DWORD length = GetModuleFileNameW(obs, path, static_cast<DWORD>(_countof(path)));
+	if (length == 0 || length >= _countof(path))
+		return;
+
+	std::wstring full(path, length);
+	const size_t slash = full.find_last_of(L"\\/");
+	if (slash == std::wstring::npos)
+		return;
+	full.resize(slash + 1);
+	full += L"obs-frontend-api.dll";
+
+	g_frontend_api_module = LoadLibraryExW(full.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+	if (g_frontend_api_module) {
+		blog(LOG_DEBUG, LOG_PREFIX " loaded OBS frontend API from %s", WideToUtf8(full).c_str());
+	} else {
+		blog(LOG_WARNING, LOG_PREFIX " could not load OBS frontend API from %s (error %lu); frontend-dependent scripts will not work",
+		     WideToUtf8(full).c_str(), GetLastError());
+	}
+}
+
 static struct obs_source_info dsh_python_source_info = {};
+
+extern "C" void dsh_frontend_shutdown();
 
 bool obs_module_load(void)
 {
 	g_python_module_dir = DerivePythonModuleDir();
 	obs_scripting_set_log_callback(dsh_script_log_callback, nullptr);
+	EnsureFrontendApiLoaded();
 
 	dsh_python_source_info.id = "dsh_python_script";
 	dsh_python_source_info.type = OBS_SOURCE_TYPE_INPUT;
@@ -634,8 +681,22 @@ bool obs_module_load(void)
 
 void obs_module_unload(void)
 {
-	if (g_scripting_loaded && g_python_ready) {
+	/*
+	 * Sources normally release their scripts before module unload. In a
+	 * minimal libobs host without video/audio, obs_shutdown() does not wait
+	 * for the source-destruction queue before unloading modules, so a
+	 * source may still be tearing down its script on the destruction task
+	 * thread. Finalizing Python concurrently with that unload deadlocks.
+	 * Leave the runtime for process exit in that case; the remaining
+	 * source's obs_script_destroy() still runs script_unload() normally.
+	 */
+	const int active_scripts = g_active_scripts.load(std::memory_order_acquire);
+	dsh_frontend_shutdown();
+	if (g_scripting_loaded && g_python_ready && active_scripts == 0) {
 		obs_scripting_unload();
+	} else if (active_scripts > 0) {
+		blog(LOG_INFO, LOG_PREFIX " %d script(s) still unloading; deferring Python finalization to process exit",
+		     active_scripts);
 	}
 	g_scripting_loaded = false;
 	g_python_ready = false;

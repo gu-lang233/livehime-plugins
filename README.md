@@ -10,7 +10,7 @@
 | 插件 | 类型 | 当前版本 | 说明 |
 |---|---|---|---|
 | [`dsh-spout2`](plugins/spout2/README.md) | OBS 视频源 `spout_capture`（中文显示名「Spout2 捕获」） | v1.0.0 | 无 Qt 的 Spout2 画面接收插件，为直播姬自定义前端环境适配 |
-| [`dsh-python`](plugins/python/README.md) | OBS input `dsh_python_script`（中文显示名「Python 脚本」） | v1.0.0 | OBS 风格的 Python 脚本加载器：在直播姬源实例中运行 `obspython` 脚本 |
+| [`dsh-python`](plugins/python/README.md) | OBS input `dsh_python_script`（中文显示名「Python 脚本」） | v1.1.0 | OBS 风格的 Python 脚本加载器：在直播姬源实例中运行 `obspython` 脚本，并提供常用 OBS 前端接口的直播姬兼容层 |
 
 ### dsh-spout2 截图
 
@@ -24,15 +24,19 @@
 `dsh-python` 把 OBS Studio 32.0.4 的 `obs-scripting` Python 层带到直播姬：
 每个 `dsh_python_script` 源实例承载一个 `.py` 脚本，脚本使用与 OBS 相同的
 `import obspython as obs` 与 `script_*` 入口；脚本自己的属性与加载器分组一起
-显示在插件管理器的 OBS 属性面板中。需要本机安装 **Python 3.13（64 位）**
-（发行包不含解释器），不需要把 Python 加入 `PATH`。详见
+显示在插件管理器的 OBS 属性面板中。v1.1.0 补齐了 OBS 前端绑定，并为直播姬
+提供常用兼容：`obs_frontend_get_current_scene()`，以及在直播姬 UI 线程派发的
+`OBS_FRONTEND_EVENT_FINISHED_LOADING` 回调，可运行按 OBS 事件模型自动把浏览器源
+加入当前场景的脚本（如 `obs_netease_card.py`）。需要本机安装 **Python 3.13（64 位）**
+（发行包不含解释器），不需要把 Python 加入 `PATH`。宿主自带的
+`obs-frontend-api.dll` 是运行时依赖，不随发行包分发。详见
 [`plugins/python/README.md`](plugins/python/README.md) 与
 [`plugins/python/docs/usage.md`](plugins/python/docs/usage.md)。
 
 ## 下载与安装
 
-- `dsh-python` 发行版页面：[python-v1.0.0](https://github.com/gu-lang233/livehime-plugins/releases/tag/python-v1.0.0)
-- `dsh-python` 发行包：[`dsh-python-v1.0.0.zip`](https://github.com/gu-lang233/livehime-plugins/releases/download/python-v1.0.0/dsh-python-v1.0.0.zip)
+- `dsh-python` 发行版页面：[python-v1.1.0](https://github.com/gu-lang233/livehime-plugins/releases/tag/python-v1.1.0)
+- `dsh-python` 发行包：[`dsh-python-v1.1.0.zip`](https://github.com/gu-lang233/livehime-plugins/releases/download/python-v1.1.0/dsh-python-v1.1.0.zip)
 - `dsh-spout2` 发行版页面：[spout2-v1.0.0](https://github.com/gu-lang233/livehime-plugins/releases/tag/spout2-v1.0.0)
 - `dsh-spout2` 发行包：[`dsh-spout2-v1.0.0.zip`](https://github.com/gu-lang233/livehime-plugins/releases/download/spout2-v1.0.0/dsh-spout2-v1.0.0.zip)
 - SHA-256 校验值见 Release 说明。
@@ -75,8 +79,8 @@ livehime-plugins/
       VERSION
     python/                       # dsh-python 插件
       src/dsh_python.cpp          # 源、Python 生命周期与属性页
-      src/stub_frontend.c         # 无 OBS 前端环境的存根
-      generated/                  # SWIG 生成的 obspython 绑定
+      src/dsh_frontend_compat.cpp # 直播姬 OBS 前端兼容层（当前场景、UI 线程事件派发）
+      generated/                  # SWIG -DENABLE_UI 生成的 obspython 绑定
       include/obsconfig.h
       data/locale/*.ini
       examples/hello_script.py
@@ -92,7 +96,7 @@ livehime-plugins/
   scripts/
     build.ps1                     # 构建 dsh-spout2
     build_python.ps1              # 构建 dsh-python 与 SWIG 绑定
-    make_obs_lib.ps1              # 从本机直播姬 obs.dll 生成导入库
+    make_obs_lib.ps1              # 从本机直播姬 obs.dll / obs-frontend-api.dll 生成导入库
     package_release.py            # 生成发行 zip
     package_python_release.py      # 生成 dsh-python 发行 zip
   docs/
@@ -117,7 +121,7 @@ livehime-plugins/
 
 - Windows 10/11 x64
 - Visual Studio 2022 的 MSVC x64 C++ 工具链（`vcvars64.bat`）
-- 本机已安装 bilibili 直播姬（构建脚本需要从其 `obs.dll` 生成 `obs.lib`）
+- 本机已安装 bilibili 直播姬（构建脚本需要从其 `obs.dll` 生成 `obs.lib`，并从 `obs-frontend-api.dll` 生成 `obs-frontend-api.lib`）
 - Windows PowerShell 5.1 或 PowerShell 7
 - 仓库内的 `third_party/obs/libobs`、`third_party/spout2` 已随源码提供
 
@@ -148,7 +152,7 @@ python .\scripts\package_release.py --out .\dist\dsh-spout2-v1.0.0.zip
 ```
 
 `dsh-python` 需要额外安装 **Python 3.13 x64**（含开发头文件与
-`libs\python313.lib`）。在仓库根目录执行：
+`libs\python313.lib`），并要求直播姬版本目录中有 `obs-frontend-api.dll`。在仓库根目录执行：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_python.ps1 `
@@ -157,10 +161,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_python.ps1 `
 
 默认输出 `build\python\dsh-python.dll`、`_obspython.pyd` 与 `obspython.py`；
 若自动探测不到 Python，可加 `-PythonDir "<Python313 根目录>"`；之后可加
-`-SkipDeps` 复用 `build\obs\obs.lib`。生成发行包：
+`-SkipDeps` 复用 `build\obs\obs.lib` 与 `build\obs\obs-frontend-api.lib`。
+`dsh-python.dll` 使用 `/DELAYLOAD:obs-frontend-api.dll`，并在模块加载时从
+`obs.dll` 所在目录预加载该宿主 DLL。生成发行包：
 
 ```powershell
-python .\scripts\package_python_release.py --out .\dist\dsh-python-v1.0.0.zip
+python .\scripts\package_python_release.py --out .\dist\dsh-python-v1.1.0.zip
 ```
 
 ## 兼容性与限制
@@ -171,11 +177,18 @@ python .\scripts\package_python_release.py --out .\dist\dsh-python-v1.0.0.zip
 - OBS 原版 `win-spout.dll` 不能直接放进直播姬（依赖 Qt/OBS 前端且注册相同的
   `spout_capture` ID）；请以 OBS 的 Spout2 输出等发送端输出画面，直播姬侧使用本插件接收。
 - `SpoutLibrary.dll` 必须和 `dsh-spout2.dll` 放在同一目录（`plugins\`）。
-- `dsh-python` 当前仅支持 **Python 3.13 x64**；不提供 OBS 前端 API
-  （`obs_frontend_*`、OBS 主窗口菜单/dock 等）；脚本以源实例形式运行，
-  每个源一个脚本。发行包不含 Python 解释器/标准库。基础加载、脚本属性、
-  默认值合并、按钮回调、重载/卸载与中文路径已验证；定时器、tick、信号、
-  热键等在直播姬中的全部组合尚未逐一验证。
+- `dsh-python` 当前仅支持 **Python 3.13 x64**；脚本以源实例形式运行，每个源一个脚本。
+  发行包不含 Python 解释器、标准库或宿主 DLL。v1.1.0 已在真实直播姬 8.17.1.11402 中验证：
+  基础加载/属性/默认值/按钮/重载/卸载、脚本 `timer_add` 定时器与 Python 线程、正常退出、
+  `obs_frontend_get_current_scene()` 以及 `add_event_callback` 收到一次合成的
+  `OBS_FRONTEND_EVENT_FINISHED_LOADING`（在直播姬 UI 线程派发），原 `obs_netease_card.py`
+  可自动添加卡片源、关闭后保存并在下次启动复用。
+- `dsh-python` 的前端兼容是**有限子集**：直播姬自带的 `obs-frontend-api.dll` 没有设置
+  OBS frontend callbacks，插件只补 `get_current_scene` 与初始化事件；不提供 OBS 主窗口菜单/dock、
+  完整实时事件、save 回调或推流/录制前端控制。请只在 UI 线程的初始化回调里增删场景项，
+  不要在 timer/tick/工作线程直接调用 `obs_scene_add`。属性 helper / `props_host` 预览进程
+  不合成前端事件。直播姬未内置 `obs-websocket`，依赖它的脚本（如网易云卡片音量波形）会降级。
+  完整已验证项和限制见 [`docs/compatibility.md`](docs/compatibility.md)。
 - 直播姬升级到新版本目录后，需要把插件重新安装到新目录；如果宿主 libobs ABI 变化，
   需要用对应版本的 libobs 头文件重新构建。
 

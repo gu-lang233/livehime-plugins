@@ -80,6 +80,8 @@ if ($LivehimeDir) {
 
 $obsDll = Join-Path $appDir "obs.dll"
 if (-not (Test-Path -LiteralPath $obsDll)) { throw "obs.dll not found in livehime directory: $appDir" }
+$frontendDll = Join-Path $appDir "obs-frontend-api.dll"
+if (-not (Test-Path -LiteralPath $frontendDll)) { throw "obs-frontend-api.dll not found in livehime directory: $appDir" }
 
 $vc = Resolve-VcVars $VcVars
 Import-VcEnv $vc
@@ -87,30 +89,46 @@ $dumpbin = Get-Command dumpbin.exe -ErrorAction SilentlyContinue
 $libExe = Get-Command lib.exe -ErrorAction SilentlyContinue
 if (-not $dumpbin -or -not $libExe) { throw "dumpbin.exe/lib.exe not found after loading vcvars64.bat." }
 
-$dump = & $dumpbin.Source /nologo /exports $obsDll 2>&1
-if ($LASTEXITCODE -ne 0) { throw "dumpbin failed: $($dump -join [Environment]::NewLine)" }
-$names = New-Object 'System.Collections.Generic.List[string]'
-foreach ($line in $dump) {
-    if ([string]$line -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') {
-        $names.Add($Matches[1])
+function New-ImportLibrary {
+    param(
+        [string]$DllPath,
+        [string]$DefPath,
+        [string]$LibPath,
+        [string]$LibraryName
+    )
+    $dump = & $dumpbin.Source /nologo /exports $DllPath 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "dumpbin failed for ${DllPath}: $($dump -join [Environment]::NewLine)" }
+    $names = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($line in $dump) {
+        if ([string]$line -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') {
+            $names.Add($Matches[1])
+        }
     }
+    if ($names.Count -eq 0) { throw "No exports parsed from $DllPath" }
+
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $lines.Add("LIBRARY $LibraryName")
+    $lines.Add("EXPORTS")
+    foreach ($name in $names) { $lines.Add("    " + $name) }
+    Set-Content -LiteralPath $DefPath -Value $lines -Encoding ASCII
+
+    if (Test-Path -LiteralPath $LibPath) { Remove-Item -LiteralPath $LibPath -Force }
+    & $libExe.Source /nologo /machine:x64 "/def:$DefPath" "/out:$LibPath" | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "lib.exe failed to create $LibPath" }
+    return $names.Count
 }
-if ($names.Count -eq 0) { throw "No exports parsed from $obsDll" }
 
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
-$defPath = Join-Path $OutDir "obs.def"
-$lines = New-Object 'System.Collections.Generic.List[string]'
-$lines.Add("LIBRARY obs.dll")
-$lines.Add("EXPORTS")
-foreach ($name in $names) { $lines.Add("    " + $name) }
-Set-Content -LiteralPath $defPath -Value $lines -Encoding ASCII
-
 $obsLib = Join-Path $OutDir "obs.lib"
-if (Test-Path -LiteralPath $obsLib) { Remove-Item -LiteralPath $obsLib -Force }
-& $libExe.Source /nologo /machine:x64 "/def:$defPath" "/out:$obsLib"
-if ($LASTEXITCODE -ne 0) { throw "lib.exe failed to create $obsLib" }
+$obsCount = New-ImportLibrary -DllPath $obsDll -DefPath (Join-Path $OutDir "obs.def") -LibPath $obsLib -LibraryName "obs.dll"
+
+$frontendLib = Join-Path $OutDir "obs-frontend-api.lib"
+$frontendCount = New-ImportLibrary -DllPath $frontendDll -DefPath (Join-Path $OutDir "obs-frontend-api.def") -LibPath $frontendLib -LibraryName "obs-frontend-api.dll"
 
 Write-Host "livehime: $appDir"
 Write-Host "obs.dll: $obsDll"
-Write-Host "exports: $($names.Count)"
+Write-Host "obs.dll exports: $obsCount"
 Write-Host "obs.lib: $obsLib"
+Write-Host "obs-frontend-api.dll: $frontendDll"
+Write-Host "obs-frontend-api.dll exports: $frontendCount"
+Write-Host "obs-frontend-api.lib: $frontendLib"

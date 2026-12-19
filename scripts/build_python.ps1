@@ -83,11 +83,12 @@ $OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 
 $obsLibDir = Join-Path $RepoRoot "build\obs"
 $obsLib = Join-Path $obsLibDir "obs.lib"
+$frontendLib = Join-Path $obsLibDir "obs-frontend-api.lib"
 if (-not $SkipDeps) {
     & (Join-Path $PSScriptRoot "make_obs_lib.ps1") -LivehimeDir $LivehimeDir -OutDir $obsLibDir -VcVars $VcVars
     if ($LASTEXITCODE -ne 0) { throw "make_obs_lib.ps1 failed." }
-} elseif (-not (Test-Path -LiteralPath $obsLib)) {
-    throw "-SkipDeps was set but obs.lib does not exist: $obsLib"
+} elseif (-not (Test-Path -LiteralPath $obsLib) -or -not (Test-Path -LiteralPath $frontendLib)) {
+    throw "-SkipDeps was set but obs.lib or obs-frontend-api.lib does not exist in $obsLibDir"
 }
 
 if (-not $PythonDir) { $PythonDir = Find-PythonDir }
@@ -111,14 +112,16 @@ $pyInc = Join-Path $PythonDir "include"
 $pyLibDir = Join-Path $PythonDir "libs"
 
 $pluginSrc = Join-Path $srcDir "dsh_python.cpp"
-$stubSrc = Join-Path $srcDir "stub_frontend.c"
+$compatSrc = Join-Path $srcDir "dsh_frontend_compat.cpp"
+$frontendSrc = Join-Path $obsScript "obs-scripting-python-frontend.c"
 $wrapSrc = Join-Path $genDir "obspython_wrap.c"
 $outDll = Join-Path $OutDir "dsh-python.dll"
 $outPyd = Join-Path $OutDir "_obspython.pyd"
 $outPy = Join-Path $OutDir "obspython.py"
 
 $deps = @(
-    $pluginSrc, $stubSrc, $wrapSrc, $obsLib,
+    $pluginSrc, $compatSrc, $frontendSrc, $wrapSrc, $obsLib, $frontendLib,
+    (Join-Path $obsScript "obs-frontend-api.h"),
     (Join-Path $genDir "obspython.py"),
     (Join-Path $genDir "swig\swigpyrun.h"),
     (Join-Path $obsScript "obs-scripting.c"),
@@ -138,12 +141,13 @@ $commonInc = @(
     "/I$obsInc", "/I$cfgInc", "/I$obsScript", "/I$genDir", "/I$pyInc"
 )
 $commonLibs = @(
-    "/link", "/LIBPATH:$obsLibDir", "obs.lib",
+    "/link", "/LIBPATH:$obsLibDir", "obs.lib", "obs-frontend-api.lib",
+    "/DELAYLOAD:obs-frontend-api.dll", "delayimp.lib",
     "/NODEFAULTLIB:python313.lib",
     "user32.lib", "gdi32.lib", "advapi32.lib", "shell32.lib", "winmm.lib", "ws2_32.lib"
 )
 $pydLibs = @(
-    "/link", "/LIBPATH:$obsLibDir", "obs.lib", "/LIBPATH:$pyLibDir", "python313.lib",
+    "/link", "/LIBPATH:$obsLibDir", "obs.lib", "obs-frontend-api.lib", "/LIBPATH:$pyLibDir", "python313.lib",
     "user32.lib", "gdi32.lib", "advapi32.lib", "shell32.lib", "winmm.lib", "ws2_32.lib"
 )
 
@@ -151,11 +155,11 @@ Push-Location $OutDir
 try {
     $pluginArgs = @(
         "/nologo", "/LD", "/MD", "/O2", "/W3", "/EHsc", "/std:c++17", "/utf-8", "/DNDEBUG",
-        "/DUNICODE", "/D_UNICODE", "/DPython_FOUND", "/DENABLE_SCRIPTING",
+        "/DUNICODE", "/D_UNICODE", "/DPython_FOUND", "/DENABLE_SCRIPTING", "/DENABLE_UI",
         "/DPTW32_BUILD", "/D__CLEANUP_C", "/D_CRT_SECURE_NO_WARNINGS"
     ) + $commonInc + @(
         "/I$pthreadDir",
-        $pluginSrc, $stubSrc,
+        $pluginSrc, $compatSrc, $frontendSrc,
         (Join-Path $obsScript "obs-scripting.c"),
         (Join-Path $obsScript "obs-scripting-logging.c"),
         (Join-Path $obsScript "obs-scripting-python.c"),
@@ -169,7 +173,7 @@ try {
 
     $pydArgs = @(
         "/nologo", "/LD", "/MD", "/O2", "/W3", "/bigobj", "/utf-8", "/DNDEBUG",
-        "/DUNICODE", "/D_UNICODE", "/DSWIG_TYPE_TABLE=obspython",
+        "/DUNICODE", "/D_UNICODE", "/DENABLE_UI", "/DSWIG_TYPE_TABLE=obspython",
         "/DPy_ENABLE_SHARED=1", "/DSWIG_PYTHON_INTERPRETER_NO_DEBUG",
         "/DMS_NO_COREDLL"
     ) + $commonInc + @(
